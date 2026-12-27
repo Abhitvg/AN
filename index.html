@@ -406,6 +406,132 @@
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
       [data-reveal] { opacity: 1; transform: none; }
     }
+  
+    /* Additional hand-crafted ornamentation: engraved borders, miniature motifs and layered detailing */
+    .entrance-stage {
+      background-image:
+        radial-gradient(ellipse at 50% 18%, rgba(216,177,112,.16), transparent 40%),
+        repeating-linear-gradient(45deg, transparent 0 17px, rgba(230,201,142,.035) 18px, transparent 19px 34px),
+        linear-gradient(160deg, #4a202d, #1f1117 75%);
+    }
+    .entrance-stage::before {
+      box-shadow: inset 0 0 0 5px rgba(230,201,142,.055), inset 0 0 0 7px rgba(230,201,142,.12);
+    }
+    .entrance-stage::after {
+      background:
+        radial-gradient(circle at 0 0, var(--gold-light) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 100% 0, var(--gold-light) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 0 100%, var(--gold-light) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 100% 100%, var(--gold-light) 0 2px, transparent 2.5px);
+      background-repeat: no-repeat;
+      background-size: 7px 7px;
+      background-position: top left, top right, bottom left, bottom right;
+    }
+    .door-leaf {
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(208,157,94,.18), transparent 40%),
+        repeating-linear-gradient(90deg, transparent 0 28px, rgba(240,209,151,.045) 29px, transparent 31px),
+        linear-gradient(90deg, #3c1722, #713343 48%, #3d1823);
+    }
+    .door-leaf svg { filter: drop-shadow(0 0 5px rgba(12,5,8,.28)); }
+    .entrance-mark { position: relative; }
+    .entrance-mark::after {
+      content: ""; position: absolute; inset: -8px; border: 1px dashed rgba(230,201,142,.54); border-radius: 50%;
+    }
+    .hero {
+      box-shadow: inset 0 0 0 12px rgba(230,201,142,.025), inset 0 0 0 13px rgba(230,201,142,.07);
+    }
+    .hero-art::before {
+      content: ""; position: absolute; z-index: 0; inset: 4% 3% 2%;
+      border: 1px solid rgba(230,201,142,.42);
+      border-radius: 48% 48% 2px 2px / 26% 26% 2px 2px;
+      box-shadow: inset 0 0 0 8px rgba(230,201,142,.035), 0 0 0 8px rgba(230,201,142,.035);
+      pointer-events: none;
+    }
+    .hero-art::after {
+      content: "✦"; position: absolute; z-index: 3; top: 5%; left: 50%;
+      transform: translateX(-50%); color: var(--gold-pale); font: 400 27px var(--serif);
+      text-shadow: 0 0 18px rgba(230,201,142,.35); pointer-events: none;
+    }
+    .hero-art svg { position: relative; z-index: 1; }
+    .hero-bottom { border-top-style: double; border-top-color: rgba(230,201,142,.34); }
+    .invitation-section::before, .invitation-section::after {
+      content: ""; position: absolute; top: 50%; width: 190px; height: 520px;
+      transform: translateY(-50%); opacity: .18; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 440'%3E%3Cg fill='none' stroke='%23a77d48' stroke-width='1.2'%3E%3Cpath d='M80 0C40 42 40 72 80 110C120 72 120 42 80 0ZM80 110C30 146 30 183 80 220C130 183 130 146 80 110ZM80 220C40 255 40 290 80 330C120 290 120 255 80 220ZM80 330C48 364 48 400 80 440C112 400 112 364 80 330Z'/%3E%3Cpath d='M80 0V440M20 55Q80 90 140 55M20 165Q80 200 140 165M20 275Q80 310 140 275M20 385Q80 420 140 385'/%3E%3Ccircle cx='80' cy='55' r='7'/%3E%3Ccircle cx='80' cy='165' r='7'/%3E%3Ccircle cx='80' cy='275' r='7'/%3E%3Ccircle cx='80' cy='385' r='7'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat-y; background-size: contain;
+    }
+    .invitation-section::before { left: 0; }
+    .invitation-section::after { right: 0; transform: translateY(-50%) scaleX(-1); }
+    .invitation-card {
+      outline: 1px solid rgba(189,146,82,.35); outline-offset: -7px;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(222,195,145,.16), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(177,139,82,.025) 0 1px, transparent 1px 7px),
+        rgba(255,250,240,.94);
+    }
+    .corner-line {
+      background:
+        radial-gradient(circle at 0 0, #b88a4b 0 2px, transparent 2.5px),
+        radial-gradient(circle at 100% 0, #b88a4b 0 2px, transparent 2.5px),
+        radial-gradient(circle at 0 100%, #b88a4b 0 2px, transparent 2.5px),
+        radial-gradient(circle at 100% 100%, #b88a4b 0 2px, transparent 2.5px);
+      background-repeat: no-repeat; background-size: 8px 8px;
+      background-position: top left, top right, bottom left, bottom right;
+    }
+    .invitation-card::before, .invitation-card::after { text-shadow: 0 2px 0 rgba(189,146,82,.18); }
+    .ornament-divider span {
+      position: relative; display: inline-grid; place-items: center;
+      width: 42px; height: 42px; border: 1px solid rgba(189,146,82,.55);
+      transform: rotate(45deg); font-size: 0;
+    }
+    .ornament-divider span::before {
+      content: "❖"; color: #987044; font-size: 17px; transform: rotate(-45deg);
+    }
+    .ornament-divider span::after {
+      content: ""; position: absolute; inset: 5px; border: 1px dotted rgba(189,146,82,.55);
+    }
+    .date-art {
+      background-image:
+        radial-gradient(circle at 50% 52%, transparent 0 82px, rgba(230,201,142,.09) 83px 84px, transparent 85px),
+        radial-gradient(ellipse at 50% 35%, rgba(230,201,142,.16), transparent 60%),
+        linear-gradient(145deg, #713344, #401a27);
+    }
+    .date-art .date-number { text-shadow: 0 4px 0 rgba(27,10,17,.14); }
+    .event-card {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 100% 100%, rgba(189,146,82,.09), transparent 50%),
+        #fff9ed;
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .event-card::before, .event-card::after {
+      content: ""; position: absolute; width: 24px; height: 24px; pointer-events: none; opacity: .72;
+    }
+    .event-card::before { top: 9px; right: 9px; border-top: 1px solid #bc955e; border-right: 1px solid #bc955e; }
+    .event-card::after { bottom: 9px; left: 9px; border-bottom: 1px solid #bc955e; border-left: 1px solid #bc955e; }
+    .event-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(29,13,20,.12); z-index: 2; }
+    .venue-art {
+      outline: 1px solid rgba(174,133,75,.22); outline-offset: -7px;
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 0 145px, rgba(174,133,75,.10) 146px, transparent 147px),
+        radial-gradient(ellipse at 50% 50%, rgba(255,250,240,.75), transparent 60%),
+        linear-gradient(135deg, rgba(189,146,82,.08), rgba(35,72,60,.09));
+    }
+    .venue-art::after {
+      content: "✧   ❖   ✧"; position: absolute; bottom: 18px; left: 0; right: 0;
+      text-align: center; color: #a77d48; font-size: 14px; letter-spacing: .65em;
+    }
+    .closing-seal { box-shadow: 0 0 0 7px rgba(230,201,142,.07), inset 0 0 0 5px rgba(230,201,142,.06); }
+    .closing-section::before, .closing-section::after { opacity: .8; }
+    @media (max-width: 650px) {
+      .hero-art::before { inset: 4% 2% 2%; }
+      .invitation-section::before, .invitation-section::after { width: 52px; opacity: .12; }
+      .invitation-card { outline-offset: -5px; }
+      .event-card:hover { transform: none; }
+      .venue-art::after { bottom: 9px; font-size: 11px; }
+    }
+
   </style>
 </head>
 <body class="gate-locked">
@@ -428,12 +554,21 @@
               <path d="M23 2C27 13 37 17 44 23C37 29 27 33 23 44C19 33 9 29 2 23C9 17 19 13 23 2Z" fill="none" stroke="#d7b777" stroke-width=".8" opacity=".48"/>
               <circle cx="23" cy="23" r="3" fill="#d7b777" opacity=".48"/>
               <path d="M23 10V36M10 23H36" stroke="#d7b777" stroke-width=".55" opacity=".28"/>
+              <path d="M23 7C27 13 33 16 39 23C33 30 27 33 23 39C19 33 13 30 7 23C13 16 19 13 23 7Z" fill="none" stroke="#edcf91" stroke-width=".55" opacity=".48"/>
+              <path d="M23 3Q27 8 23 13Q19 8 23 3M43 23Q38 27 33 23Q38 19 43 23M23 43Q19 38 23 33Q27 38 23 43M3 23Q8 19 13 23Q8 27 3 23" fill="#d7b777" opacity=".55"/>
+              <path d="M7 7Q13 9 12 16Q5 15 7 7ZM39 7Q33 9 34 16Q41 15 39 7ZM7 39Q13 37 12 30Q5 31 7 39ZM39 39Q33 37 34 30Q41 31 39 39Z" fill="none" stroke="#edcf91" stroke-width=".6" opacity=".45"/>
             </pattern>
           </defs>
           <rect width="300" height="740" fill="url(#woodL)"/>
           <rect width="300" height="740" fill="url(#carveL)" opacity=".55"/>
           <rect x="17" y="16" width="266" height="708" fill="none" stroke="#e6c98e" stroke-width="2"/>
           <rect x="27" y="27" width="246" height="686" fill="none" stroke="#d2ae6c" stroke-width=".8"/>
+          <g fill="none" stroke="#e7c98d" stroke-width="1" opacity=".8">
+            <path d="M34 70Q62 86 34 112Q6 86 34 70ZM34 300Q62 316 34 342Q6 316 34 300ZM34 530Q62 546 34 572Q6 546 34 530Z"/>
+            <path d="M266 70Q294 86 266 112Q238 86 266 70ZM266 300Q294 316 266 342Q238 316 266 300ZM266 530Q294 546 266 572Q238 546 266 530Z"/>
+            <path d="M34 130q-14 10 0 23q14-13 0-23M34 360q-14 10 0 23q14-13 0-23M34 590q-14 10 0 23q14-13 0-23"/>
+            <path d="M266 130q-14 10 0 23q14-13 0-23M266 360q-14 10 0 23q14-13 0-23M266 590q-14 10 0 23q14-13 0-23"/>
+          </g>
           <path d="M43 711V224Q43 62 150 62Q257 62 257 224V711" fill="none" stroke="#edcf91" stroke-width="2"/>
           <path d="M57 711V228Q57 79 150 79Q243 79 243 228V711" fill="none" stroke="#d7b777" stroke-width="1"/>
           <path d="M77 711V236Q77 106 150 106Q223 106 223 236V711" fill="none" stroke="#d7b777" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/>
@@ -466,12 +601,21 @@
               <path d="M23 2C27 13 37 17 44 23C37 29 27 33 23 44C19 33 9 29 2 23C9 17 19 13 23 2Z" fill="none" stroke="#d7b777" stroke-width=".8" opacity=".48"/>
               <circle cx="23" cy="23" r="3" fill="#d7b777" opacity=".48"/>
               <path d="M23 10V36M10 23H36" stroke="#d7b777" stroke-width=".55" opacity=".28"/>
+              <path d="M23 7C27 13 33 16 39 23C33 30 27 33 23 39C19 33 13 30 7 23C13 16 19 13 23 7Z" fill="none" stroke="#edcf91" stroke-width=".55" opacity=".48"/>
+              <path d="M23 3Q27 8 23 13Q19 8 23 3M43 23Q38 27 33 23Q38 19 43 23M23 43Q19 38 23 33Q27 38 23 43M3 23Q8 19 13 23Q8 27 3 23" fill="#d7b777" opacity=".55"/>
+              <path d="M7 7Q13 9 12 16Q5 15 7 7ZM39 7Q33 9 34 16Q41 15 39 7ZM7 39Q13 37 12 30Q5 31 7 39ZM39 39Q33 37 34 30Q41 31 39 39Z" fill="none" stroke="#edcf91" stroke-width=".6" opacity=".45"/>
             </pattern>
           </defs>
           <rect width="300" height="740" fill="url(#woodR)"/>
           <rect width="300" height="740" fill="url(#carveR)" opacity=".55"/>
           <rect x="17" y="16" width="266" height="708" fill="none" stroke="#e6c98e" stroke-width="2"/>
           <rect x="27" y="27" width="246" height="686" fill="none" stroke="#d2ae6c" stroke-width=".8"/>
+          <g fill="none" stroke="#e7c98d" stroke-width="1" opacity=".8">
+            <path d="M34 70Q62 86 34 112Q6 86 34 70ZM34 300Q62 316 34 342Q6 316 34 300ZM34 530Q62 546 34 572Q6 546 34 530Z"/>
+            <path d="M266 70Q294 86 266 112Q238 86 266 70ZM266 300Q294 316 266 342Q238 316 266 300ZM266 530Q294 546 266 572Q238 546 266 530Z"/>
+            <path d="M34 130q-14 10 0 23q14-13 0-23M34 360q-14 10 0 23q14-13 0-23M34 590q-14 10 0 23q14-13 0-23"/>
+            <path d="M266 130q-14 10 0 23q14-13 0-23M266 360q-14 10 0 23q14-13 0-23M266 590q-14 10 0 23q14-13 0-23"/>
+          </g>
           <path d="M43 711V224Q43 62 150 62Q257 62 257 224V711" fill="none" stroke="#edcf91" stroke-width="2"/>
           <path d="M57 711V228Q57 79 150 79Q243 79 243 228V711" fill="none" stroke="#d7b777" stroke-width="1"/>
           <path d="M77 711V236Q77 106 150 106Q223 106 223 236V711" fill="none" stroke="#d7b777" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/>
@@ -589,6 +733,33 @@
               <!-- palace parapet and merlons -->
               <path d="M138 498H562V518H138Z" fill="#d39b66" stroke="#f2d5a5" stroke-width="1.5"/>
               <path d="M138 498V476H158V498M179 498V476H199V498M220 498V476H240V498M261 498V476H281V498M402 498V476H422V498M443 498V476H463V498M484 498V476H504V498M525 498V476H545V498" fill="#c78d60" stroke="#f2d5a5" stroke-width="1"/>
+              <!-- miniature-painted balcony, carved cornices and lamp niches -->
+              <g fill="none" stroke="#f3d8a8" stroke-width="1.1">
+                <path d="M160 337H540M166 343H534M170 349H530" opacity=".85"/>
+                <path d="M172 337q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0q10 15 20 0" opacity=".72"/>
+                <path d="M174 356V367M185 356V367M196 356V367M207 356V367M218 356V367M229 356V367M240 356V367M251 356V367M262 356V367M438 356V367M449 356V367M460 356V367M471 356V367M482 356V367M493 356V367M504 356V367M515 356V367M526 356V367" opacity=".65"/>
+                <path d="M166 370q10-13 20 0M188 370q10-13 20 0M210 370q10-13 20 0M232 370q10-13 20 0M254 370q10-13 20 0M426 370q10-13 20 0M448 370q10-13 20 0M470 370q10-13 20 0M492 370q10-13 20 0M514 370q10-13 20 0" opacity=".55"/>
+              </g>
+              <g fill="#f3d4a0" stroke="#8f4b4b" stroke-width="1">
+                <circle cx="176" cy="340" r="2.5"/><circle cx="198" cy="340" r="2.5"/><circle cx="220" cy="340" r="2.5"/><circle cx="242" cy="340" r="2.5"/><circle cx="264" cy="340" r="2.5"/>
+                <circle cx="436" cy="340" r="2.5"/><circle cx="458" cy="340" r="2.5"/><circle cx="480" cy="340" r="2.5"/><circle cx="502" cy="340" r="2.5"/><circle cx="524" cy="340" r="2.5"/>
+              </g>
+              <g fill="none" stroke="#efd09a" stroke-width="1.2">
+                <path d="M278 294q-14-24 0-48q14 24 0 48M422 294q14-24 0-48q-14 24 0 48"/>
+                <path d="M278 274q-17-8-25-23q19 1 25 23M422 274q17-8 25-23q-19 1-25 23"/>
+                <path d="M278 294q-10 0-17-9M422 294q10 0 17-9"/>
+              </g>
+              <g fill="#eacb91">
+                <circle cx="278" cy="294" r="3"/><circle cx="422" cy="294" r="3"/>
+              </g>
+              <!-- tiny ceremonial lamps beneath the balconies -->
+              <g stroke="#f1d49d" stroke-width="1" fill="#d8a56d">
+                <path d="M278 395q-12-13 0-27q12 14 0 27Z"/><path d="M422 395q-12-13 0-27q12 14 0 27Z"/>
+                <path d="M272 395h12M416 395h12" fill="none"/>
+              </g>
+              <g fill="#f7d99f" opacity=".85">
+                <circle cx="278" cy="374" r="2"/><circle cx="422" cy="374" r="2"/>
+              </g>
               <!-- flanking chhatris -->
               <g>
                 <path d="M115 390V278H176V390Z" fill="#d9ab73" stroke="#f2d5a5" stroke-width="1.2"/>
@@ -646,6 +817,14 @@
                 <path d="M23-32Q48-55 54-78Q63-61 52-36Q42-20 23-32Z" fill="#317564" stroke="#f0d4a0" stroke-width="1.2"/>
                 <circle cx="46" cy="-38" r="3" fill="#d8ac69"/>
                 <path d="M21 10L16 35M29 8L34 35" stroke="#d9bd87" stroke-width="1.6"/>
+              </g>
+              <!-- central courtyard rangoli: lotus petals and fine concentric geometry -->
+              <g transform="translate(350 620)" fill="none" stroke="#e2bd86" stroke-width="1.1" opacity=".88">
+                <circle r="51"/><circle r="39"/><circle r="25"/><circle r="9"/>
+                <path d="M0-66C11-47 24-44 0-27C-24-44-11-47 0-66ZM66 0C47 11 44 24 27 0C44-24 47-11 66 0ZM0 66C-11 47-24 44 0 27C24 44 11 47 0 66ZM-66 0C-47-11-44-24-27 0C-44 24-47 11-66 0Z"/>
+                <path d="M0-57C15-33 33-15 57 0C33 15 15 33 0 57C-15 33-33 15-57 0C-33-15-15-33 0-57Z"/>
+                <path d="M0-44V44M-44 0H44M-31-31L31 31M31-31L-31 31"/>
+                <path d="M0-78q7 8 0 15q-7-7 0-15ZM78 0q-8 7-15 0q7-7 15 0ZM0 78q-7-8 0-15q7 7 0 15ZM-78 0q8-7 15 0q-7 7-15 0Z"/>
               </g>
               <!-- little flowering trees -->
               <g fill="#41654a" stroke="#dbbd85" stroke-width=".7">
