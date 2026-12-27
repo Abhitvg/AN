@@ -2,345 +2,666 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#4b1721">
-  <meta name="description" content="Join Ajay Singh and Neha Singh as they celebrate their engagement on 29 January 2027 at Deltin Daman.">
-  <meta property="og:title" content="Ajay & Neha — An Engagement Celebration">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d2a">
+  <meta name="description" content="An invitation to celebrate the engagement of Ajay Singh and Neha Singh. Friday, 29 January 2027 at 5:00 PM, Deltin Daman.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ajay & Neha — A Royal Evening">
   <meta property="og:description" content="Friday, 29 January 2027 · 5:00 PM · Deltin Daman">
-  <title>Ajay &amp; Neha | Engagement Celebration</title>
+  <title>Ajay & Neha — A Royal Evening</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --wine: #4b1721;
-      --wine-deep: #321017;
-      --wine-soft: #6d2933;
-      --gold: #b68c4d;
-      --gold-light: #dfc38c;
-      --paper: #f8f2e8;
-      --paper-deep: #efe3d0;
-      --ink: #39262a;
-      --muted: #79696a;
-      --white: #fffdf8;
+      --pine: #102d2a;
+      --pine-2: #183d38;
+      --pine-3: #25524a;
+      --jade: #6d9780;
+      --gold: #c9a66a;
+      --gold-pale: #e7d1a3;
+      --sand: #f4eddf;
+      --sand-2: #e9ddc8;
+      --paper: #fbf7ee;
+      --ink: #20322e;
+      --muted: #66746c;
       --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Manrope", Arial, sans-serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --content: 1180px;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 10%, rgba(182,140,77,.09), transparent 30rem),
-        radial-gradient(ellipse at 90% 70%, rgba(109,41,51,.06), transparent 28rem),
-        var(--paper);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: var(--sans); -webkit-font-smoothing: antialiased;
     }
+    body.gate-locked { overflow: hidden; }
     a { color: inherit; }
-    .page-shell { width: min(100% - 28px, 1120px); margin: 14px auto; }
-    .ornate-frame {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(182,140,77,.68);
-      outline: 1px solid rgba(182,140,77,.24);
-      outline-offset: -8px;
-      background: rgba(255,253,248,.62);
-      box-shadow: 0 24px 80px rgba(61,27,26,.10);
+    button { font: inherit; }
+    ::selection { color: var(--pine); background: var(--gold-pale); }
+    .grain {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .11;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
     }
-    .ornate-frame::before, .ornate-frame::after {
-      content: "✦";
-      position: absolute;
-      z-index: 4;
-      color: var(--gold);
-      font-size: 21px;
-      opacity: .85;
-    }
-    .ornate-frame::before { top: 15px; left: 17px; }
-    .ornate-frame::after { top: 15px; right: 17px; }
-    .topbar {
-      position: absolute; z-index: 5; inset: 25px 34px auto;
-      display: flex; justify-content: space-between; align-items: center;
-      color: var(--gold-light); font-size: 10px; letter-spacing: .19em;
-      text-transform: uppercase;
-    }
-    .topbar span:last-child { text-align: right; }
-    .hero {
-      min-height: 790px; position: relative; isolation: isolate;
-      display: grid; place-items: center; text-align: center;
-      padding: 100px 24px 55px;
-      color: var(--white);
+    .shell { width: min(100% - 48px, var(--content)); margin-inline: auto; }
+
+    /* Invitation opening */
+    .intro-gate {
+      position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+      padding: 22px; color: var(--sand);
       background:
-        radial-gradient(ellipse at 50% 23%, rgba(134,66,62,.45), transparent 42%),
-        linear-gradient(145deg, var(--wine-soft), var(--wine) 58%, var(--wine-deep));
+        radial-gradient(ellipse at 50% 25%, rgba(85,126,101,.33), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(9,25,24,.92), transparent 60%),
+        #0b211f;
+      transition: opacity .9s ease, visibility .9s ease;
+    }
+    .intro-gate.opened { opacity: 0; visibility: hidden; pointer-events: none; }
+    .gate-stage {
+      position: relative; width: min(100%, 610px); height: min(82svh, 730px);
+      min-height: 540px; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid rgba(201,166,106,.72);
+      box-shadow: 0 25px 100px rgba(0,0,0,.34), inset 0 0 0 8px rgba(201,166,106,.08);
+      background:
+        radial-gradient(ellipse at 50% 39%, rgba(201,166,106,.13), transparent 45%),
+        linear-gradient(155deg, #1d4940, #102d2a 68%, #0d2422);
+    }
+    .gate-stage::before, .gate-stage::after {
+      content: ""; position: absolute; inset: 13px; border: 1px solid rgba(201,166,106,.27); pointer-events: none;
+    }
+    .gate-stage::after { inset: 22px; border-color: rgba(201,166,106,.13); }
+    .gate-arch {
+      position: absolute; width: min(76%, 430px); height: 82%; bottom: 0;
+      border: 1px solid rgba(231,209,163,.58); border-bottom: 0;
+      border-radius: 240px 240px 0 0;
+      box-shadow: 0 0 0 10px rgba(231,209,163,.035), inset 0 0 0 9px rgba(231,209,163,.04);
+    }
+    .gate-arch::before {
+      content: ""; position: absolute; inset: 13px 13px 0;
+      border: 1px solid rgba(231,209,163,.25); border-bottom: 0;
+      border-radius: 225px 225px 0 0;
+    }
+    .gate-ornament { position: absolute; top: 16%; width: 80px; color: var(--gold-pale); opacity: .82; }
+    .gate-seal {
+      position: absolute; top: 27%; left: 50%; transform: translateX(-50%);
+      display: grid; place-items: center; width: 78px; height: 78px;
+      border: 1px solid var(--gold); border-radius: 50%;
+      color: var(--gold-pale); font: 500 34px var(--serif);
+      box-shadow: 0 0 0 6px rgba(201,166,106,.08), inset 0 0 0 5px rgba(201,166,106,.08);
+    }
+    .gate-copy { position: relative; z-index: 5; width: min(90%, 430px); margin-top: 64px; text-align: center; }
+    .gate-kicker { color: var(--gold-pale); font-size: 9px; letter-spacing: .34em; text-transform: uppercase; }
+    .gate-title { margin: 17px 0 3px; color: #fffaf0; font: 500 clamp(45px, 9vw, 71px)/.9 var(--serif); }
+    .gate-amp { color: var(--gold-pale); font-style: italic; font-size: .7em; }
+    .gate-date { margin: 24px 0 28px; color: rgba(244,237,223,.78); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .open-button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 13px;
+      min-height: 49px; padding: 0 25px; border: 1px solid var(--gold);
+      color: var(--pine); background: var(--gold-pale); cursor: pointer;
+      font-size: 10px; letter-spacing: .17em; text-transform: uppercase;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+    .open-button:hover { color: var(--sand); background: transparent; transform: translateY(-2px); }
+    .open-button:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .gate-door {
+      position: absolute; z-index: 4; top: 0; bottom: 0; width: 50%;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 17px, rgba(231,209,163,.035) 18px, transparent 19px 36px),
+        linear-gradient(90deg, #0b2623, #174238 49%, #0d2a26);
+      transition: transform 1.25s cubic-bezier(.77,0,.18,1);
+    }
+    .gate-door.left { left: 0; border-right: 1px solid rgba(201,166,106,.5); }
+    .gate-door.right { right: 0; border-left: 1px solid rgba(201,166,106,.5); }
+    .gate-door::before {
+      content: ""; position: absolute; inset: 13px;
+      border: 1px solid rgba(201,166,106,.32);
+    }
+    .gate-door::after {
+      content: "✧"; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%); color: rgba(231,209,163,.35); font-size: 28px;
+    }
+    .intro-gate.opening .gate-door.left { transform: translateX(-101%); }
+    .intro-gate.opening .gate-door.right { transform: translateX(101%); }
+    .intro-gate.opening .gate-copy, .intro-gate.opening .gate-arch,
+    .intro-gate.opening .gate-seal, .intro-gate.opening .gate-ornament {
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .gate-foot { position: absolute; bottom: 22px; left: 0; right: 0; z-index: 6; text-align: center; color: rgba(244,237,223,.5); font-size: 8px; letter-spacing: .25em; text-transform: uppercase; }
+
+    /* Navigation and hero */
+    .site-header {
+      position: absolute; z-index: 20; top: 0; left: 0; right: 0;
+      color: var(--sand); border-bottom: 1px solid rgba(231,209,163,.15);
+    }
+    .nav-inner {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+      color: var(--gold-pale); font: 500 24px var(--serif); letter-spacing: .02em;
+    }
+    .brand-mark { width: 34px; height: 34px; border: 1px solid rgba(201,166,106,.7); border-radius: 50%; display: grid; place-items: center; font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(17px, 3vw, 38px); }
+    .nav-links a {
+      color: rgba(244,237,223,.78); text-decoration: none; font-size: 9px;
+      letter-spacing: .17em; text-transform: uppercase; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold-pale); }
+    .nav-cta { border: 1px solid rgba(201,166,106,.65); padding: 11px 15px; color: var(--gold-pale) !important; }
+    .hero {
+      position: relative; overflow: hidden; min-height: 900px; display: flex; align-items: center;
+      color: var(--sand);
+      background:
+        radial-gradient(ellipse at 77% 39%, rgba(80,127,100,.29), transparent 38%),
+        radial-gradient(ellipse at 12% 100%, rgba(180,129,75,.14), transparent 37%),
+        linear-gradient(118deg, #0d2826, #153b35 62%, #0e2926);
     }
     .hero::before {
-      content: ""; position: absolute; z-index: -1; inset: 0;
-      opacity: .22; pointer-events: none;
+      content: ""; position: absolute; inset: 0; opacity: .12;
       background-image:
-        linear-gradient(45deg, transparent 46%, rgba(223,195,140,.22) 48%, transparent 50%),
-        linear-gradient(-45deg, transparent 46%, rgba(223,195,140,.16) 48%, transparent 50%);
-      background-size: 34px 34px;
-      mask-image: linear-gradient(to bottom, black, transparent 72%);
+        linear-gradient(30deg, transparent 48%, rgba(231,209,163,.45) 49%, transparent 50%),
+        linear-gradient(150deg, transparent 48%, rgba(231,209,163,.35) 49%, transparent 50%);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(90deg, transparent, black 60%, transparent);
     }
-    .hero-inner { width: min(100%, 760px); position: relative; z-index: 2; }
-    .arch {
-      width: min(100%, 600px); margin: 0 auto; padding: 58px 24px 35px;
-      border: 1px solid rgba(223,195,140,.72);
-      border-bottom: 0; border-radius: 300px 300px 0 0;
-      position: relative;
-      box-shadow: inset 0 0 0 8px rgba(223,195,140,.07), 0 0 0 7px rgba(223,195,140,.07);
+    .hero::after {
+      content: ""; position: absolute; top: -210px; right: -160px; width: 640px; height: 640px;
+      border: 1px solid rgba(231,209,163,.13); border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(231,209,163,.025), 0 0 0 70px rgba(231,209,163,.018);
     }
-    .arch::before {
-      content: ""; position: absolute; inset: 13px 13px 0;
-      border: 1px solid rgba(223,195,140,.32);
-      border-bottom: 0; border-radius: 290px 290px 0 0; pointer-events: none;
+    .hero-inner {
+      position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: clamp(25px, 5vw, 70px); padding-top: 100px; padding-bottom: 120px;
     }
-    .toran { color: var(--gold-light); font-size: 24px; letter-spacing: .45em; margin: 0 0 23px .45em; }
-    .eyebrow {
-      font-size: 10px; text-transform: uppercase; letter-spacing: .32em;
-      color: var(--gold-light); margin: 0 0 17px;
+    .hero-copy { position: relative; z-index: 3; max-width: 580px; }
+    .overline { display: flex; align-items: center; gap: 13px; color: var(--gold-pale); font-size: 9px; letter-spacing: .32em; text-transform: uppercase; }
+    .overline::before { content: ""; width: 42px; height: 1px; background: var(--gold); }
+    .hero h1 { margin: 28px 0 24px; font: 400 clamp(66px, 8vw, 112px)/.79 var(--serif); letter-spacing: -.045em; }
+    .hero h1 span { display: block; color: var(--gold-pale); font-style: italic; font-size: .6em; line-height: 1.1; margin: 13px 0; }
+    .hero-sub { max-width: 410px; margin: 0; color: rgba(244,237,223,.76); font: 400 19px/1.65 var(--serif); }
+    .hero-meta { display: flex; align-items: center; gap: 17px; margin-top: 38px; color: var(--gold-pale); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .hero-meta i { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 36px; }
+    .primary-link {
+      display: inline-flex; align-items: center; gap: 15px; padding: 16px 20px;
+      color: var(--pine); background: var(--gold-pale); text-decoration: none;
+      font-size: 9px; letter-spacing: .18em; text-transform: uppercase; transition: transform .25s, background .25s;
     }
-    h1 {
-      margin: 0; font: 500 clamp(66px, 11vw, 112px)/.82 var(--serif);
-      letter-spacing: -.045em;
+    .primary-link:hover { transform: translateY(-3px); background: #f0ddb5; }
+    .text-link { color: var(--sand); text-decoration: none; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; border-bottom: 1px solid rgba(231,209,163,.55); padding-bottom: 7px; }
+    .hero-art { position: relative; min-height: 590px; display: grid; place-items: center; }
+    .hero-art svg { width: min(100%, 590px); height: auto; overflow: visible; filter: drop-shadow(0 30px 30px rgba(0,0,0,.16)); }
+    .art-caption { position: absolute; right: 0; bottom: 5px; color: rgba(244,237,223,.46); font-size: 8px; letter-spacing: .24em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .hero-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
+      display: flex; justify-content: space-between; align-items: center; padding-block: 19px;
+      border-top: 1px solid rgba(231,209,163,.19); color: rgba(244,237,223,.53);
+      font-size: 8px; letter-spacing: .22em; text-transform: uppercase;
     }
-    h1 .amp {
-      display: block; margin: 13px 0 10px; color: var(--gold-light);
-      font: 400 clamp(35px, 6vw, 54px)/1 var(--serif); letter-spacing: 0;
+    .scroll-cue { display: flex; align-items: center; gap: 10px; }
+    .scroll-cue::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+
+    /* Shared section styling */
+    .section { position: relative; padding: 120px 0; }
+    .section-kicker { color: #9b7847; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; }
+    .section-heading { margin: 18px 0 0; color: var(--pine); font: 400 clamp(43px, 6vw, 72px)/.96 var(--serif); letter-spacing: -.025em; }
+    .section-heading em { color: #9b7847; font-weight: 400; }
+    .section-intro { max-width: 570px; margin: 21px 0 0; color: var(--muted); font: 400 19px/1.7 var(--serif); }
+    .centered { text-align: center; }
+    .centered .section-intro { margin-inline: auto; }
+    .motif-divider { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 30px auto; color: #ad8750; }
+    .motif-divider::before, .motif-divider::after { content: ""; width: 64px; height: 1px; background: #d9c49d; }
+    .motif-divider span { transform: rotate(45deg); font-size: 12px; }
+
+    .welcome-section { background: var(--sand); }
+    .welcome-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(40px, 9vw, 130px); align-items: center; }
+    .welcome-stamp {
+      position: relative; width: min(100%, 330px); aspect-ratio: 1;
+      border: 1px solid #c6a66f; border-radius: 50%; margin: auto;
+      display: grid; place-items: center; color: #8f754f;
+      background: radial-gradient(circle, rgba(255,255,255,.48), transparent 65%);
     }
-    .hero-copy {
-      width: min(100%, 450px); margin: 29px auto 0;
-      color: rgba(255,253,248,.85); font: 400 15px/1.85 var(--serif);
+    .welcome-stamp::before, .welcome-stamp::after {
+      content: ""; position: absolute; inset: 12px; border: 1px solid rgba(182,145,88,.5); border-radius: 50%;
     }
-    .hero-date {
-      margin: 34px 0 0; color: var(--gold-light);
-      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    .welcome-stamp::after { inset: 24px; border-style: dashed; opacity: .6; }
+    .stamp-center { text-align: center; position: relative; z-index: 2; }
+    .stamp-center strong { display: block; font: 500 76px/.8 var(--serif); color: var(--pine); }
+    .stamp-center span { display: block; margin-top: 14px; font-size: 8px; letter-spacing: .25em; text-transform: uppercase; }
+    .welcome-copy .section-heading { max-width: 650px; }
+    .welcome-copy p:last-child { max-width: 580px; color: var(--muted); font-size: 13px; line-height: 2; margin-top: 24px; }
+
+    .event-section {
+      overflow: hidden; background: var(--paper);
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(201,166,106,.13), transparent 55%);
     }
-    .hero-rule { width: 74px; height: 1px; margin: 17px auto; background: var(--gold); }
-    .palace {
-      display: block; position: absolute; bottom: -1px; left: 0; width: 100%;
-      height: auto; color: #d8b879; opacity: .34;
+    .event-layout { margin-top: 58px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: stretch; }
+    .date-tile {
+      position: relative; min-height: 330px; padding: 36px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: var(--sand); background: var(--pine);
+      overflow: hidden;
     }
-    .hero-caption {
-      position: absolute; bottom: 27px; left: 0; right: 0; z-index: 2;
-      font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
-      color: rgba(255,253,248,.62);
+    .date-tile::before {
+      content: ""; position: absolute; width: 280px; height: 280px; right: -130px; bottom: -150px;
+      border: 1px solid rgba(231,209,163,.4); border-radius: 50%;
+      box-shadow: 0 0 0 14px rgba(231,209,163,.04), 0 0 0 29px rgba(231,209,163,.035);
     }
-    .content { padding: 78px clamp(22px, 7vw, 88px) 70px; }
-    .section-kicker {
-      margin: 0 0 13px; color: var(--gold); text-align: center;
-      text-transform: uppercase; font-size: 10px; letter-spacing: .28em;
+    .date-top { color: var(--gold-pale); font-size: 9px; letter-spacing: .25em; text-transform: uppercase; }
+    .date-number { margin: 28px 0 0; font: 400 clamp(105px, 15vw, 170px)/.72 var(--serif); color: var(--gold-pale); letter-spacing: -.06em; }
+    .date-month { margin-top: 16px; font: 400 29px var(--serif); letter-spacing: .08em; }
+    .date-bottom { color: rgba(244,237,223,.72); font-size: 10px; letter-spacing: .19em; text-transform: uppercase; }
+    .event-info {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: #dfd1b9; border: 1px solid #dfd1b9;
     }
-    .section-title {
-      margin: 0; text-align: center; color: var(--wine);
-      font: 500 clamp(37px, 5.4vw, 56px)/1.03 var(--serif);
+    .info-card { padding: clamp(24px, 4vw, 42px); background: #fffdf8; min-height: 165px; }
+    .info-icon { color: #a57e48; font-size: 19px; }
+    .info-label { margin: 23px 0 8px; color: #8a867a; font-size: 8px; letter-spacing: .21em; text-transform: uppercase; }
+    .info-value { color: var(--pine); font: 500 clamp(24px, 3vw, 35px)/1 var(--serif); }
+    .info-note { color: var(--muted); margin-top: 9px; font-size: 10px; line-height: 1.6; }
+    .countdown-panel {
+      margin-top: 28px; padding: 30px clamp(18px, 4vw, 42px); display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      border: 1px solid #d8c49e; background: rgba(244,237,223,.62);
     }
-    .intro {
-      max-width: 610px; margin: 19px auto 0; text-align: center;
-      color: var(--muted); font: 400 19px/1.65 var(--serif);
-    }
-    .divider {
-      display: flex; justify-content: center; align-items: center; gap: 13px;
-      margin: 35px auto; color: var(--gold); font-size: 14px;
-    }
-    .divider::before, .divider::after { content: ""; width: 58px; height: 1px; background: var(--gold-light); }
-    .details {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-      max-width: 850px; margin: 0 auto;
-      border: 1px solid rgba(182,140,77,.35); background: rgba(182,140,77,.35);
-    }
-    .detail {
-      min-height: 170px; padding: 30px 18px; text-align: center;
-      background: rgba(255,253,248,.88);
-    }
-    .detail-icon { color: var(--gold); font-size: 22px; margin-bottom: 13px; }
-    .detail-label {
-      display: block; color: var(--muted); font-size: 9px;
-      letter-spacing: .22em; text-transform: uppercase; margin-bottom: 9px;
-    }
-    .detail-value { color: var(--wine); font: 600 25px/1.12 var(--serif); }
-    .detail-small { display: block; color: var(--muted); font: 400 13px/1.5 var(--sans); margin-top: 6px; }
-    .countdown-wrap {
-      margin: 64px auto 0; max-width: 630px; padding: 31px 20px;
-      text-align: center; border-top: 1px solid var(--gold-light);
-      border-bottom: 1px solid var(--gold-light);
-    }
-    .countdown-title { margin: 0 0 23px; font: 500 27px var(--serif); color: var(--wine); }
-    .countdown { display: flex; justify-content: center; gap: clamp(12px, 4vw, 38px); }
-    .time-unit { min-width: 54px; }
-    .time-number { display: block; color: var(--wine); font: 500 42px/.95 var(--serif); font-variant-numeric: tabular-nums; }
-    .time-label { display: block; margin-top: 9px; color: var(--muted); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
-    .venue {
-      margin: 72px auto 0; max-width: 850px; display: grid;
-      grid-template-columns: .9fr 1.1fr; background: var(--wine);
-      color: var(--white); overflow: hidden;
-    }
+    .countdown-copy { color: var(--pine); font: 400 27px/1.1 var(--serif); }
+    .countdown-copy small { display: block; color: #8c826f; font: 500 8px var(--sans); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 8px; }
+    .countdown { display: flex; gap: clamp(12px, 3vw, 30px); text-align: center; }
+    .count-unit { min-width: 44px; }
+    .count-num { display: block; color: var(--pine); font: 500 40px/.9 var(--serif); font-variant-numeric: tabular-nums; }
+    .count-label { display: block; margin-top: 8px; color: #8c826f; font-size: 7px; letter-spacing: .16em; text-transform: uppercase; }
+
+    .venue-section { padding: 0; background: var(--pine); color: var(--sand); }
+    .venue-grid { min-height: 570px; display: grid; grid-template-columns: 1.05fr .95fr; }
     .venue-art {
-      min-height: 300px; position: relative; display: grid; place-items: center;
+      position: relative; display: grid; place-items: center; overflow: hidden; min-height: 570px;
       background:
-        radial-gradient(circle at center, rgba(223,195,140,.18), transparent 52%),
-        linear-gradient(155deg, #71343b, #3b141c);
+        radial-gradient(ellipse at 50% 65%, rgba(201,166,106,.18), transparent 54%),
+        linear-gradient(145deg, #224d43, #102d2a);
     }
-    .venue-arch {
-      width: 150px; height: 205px; border: 1px solid var(--gold-light);
-      border-radius: 90px 90px 0 0; display: grid; place-items: center;
-      box-shadow: 0 0 0 8px rgba(223,195,140,.08), inset 0 0 0 7px rgba(223,195,140,.08);
-      color: var(--gold-light); font: 500 46px var(--serif);
+    .venue-art::before {
+      content: ""; position: absolute; width: 470px; height: 470px; border: 1px solid rgba(231,209,163,.25); border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(231,209,163,.03), 0 0 0 45px rgba(231,209,163,.025);
     }
-    .venue-arch small { display: block; font: 9px var(--sans); letter-spacing: .22em; text-transform: uppercase; }
-    .venue-copy { padding: 43px clamp(25px, 5vw, 56px); align-self: center; }
-    .venue-copy .section-kicker { text-align: left; }
-    .venue-copy h3 { margin: 0 0 9px; font: 500 42px/1 var(--serif); }
-    .venue-copy p { color: rgba(255,253,248,.72); font-size: 13px; line-height: 1.8; }
-    .map-link {
-      display: inline-flex; align-items: center; gap: 10px; margin-top: 12px;
-      color: var(--gold-light); text-decoration: none; text-transform: uppercase;
-      font-size: 10px; letter-spacing: .16em; border-bottom: 1px solid var(--gold);
-      padding-bottom: 8px;
+    .venue-art svg { position: relative; z-index: 2; width: min(92%, 520px); }
+    .venue-copy { align-self: center; padding: 70px clamp(25px, 6vw, 82px); }
+    .venue-copy .section-kicker { color: var(--gold-pale); }
+    .venue-copy .section-heading { color: var(--sand); }
+    .venue-copy .section-intro { color: rgba(244,237,223,.7); }
+    .venue-address { margin-top: 32px; color: var(--gold-pale); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .venue-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 29px; }
+    .map-button {
+      display: inline-flex; align-items: center; gap: 12px; padding: 15px 19px;
+      color: var(--pine); background: var(--gold-pale); text-decoration: none;
+      font-size: 9px; letter-spacing: .16em; text-transform: uppercase; transition: transform .2s;
     }
-    .map-link:hover { color: white; }
-    .rsvp {
-      max-width: 630px; margin: 67px auto 0; text-align: center;
-      padding: 35px 20px 0;
+    .map-button:hover { transform: translateY(-3px); }
+    .map-caption { color: rgba(244,237,223,.47); font-size: 9px; letter-spacing: .13em; }
+
+    .closing-section {
+      overflow: hidden; text-align: center; padding: 120px 20px 105px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(201,166,106,.16), transparent 55%),
+        var(--sand);
     }
-    .rsvp p { margin: 15px auto 0; color: var(--muted); font: 400 18px/1.7 var(--serif); }
-    .signature { margin: 35px 0 0; color: var(--wine); font: italic 30px var(--serif); }
-    .credit {
-      padding: 23px 15px; text-align: center; color: rgba(255,253,248,.7);
-      background: var(--wine-deep); font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+    .closing-emblem { margin: 0 auto 25px; width: 76px; height: 76px; display: grid; place-items: center; border: 1px solid #bd9c64; border-radius: 50%; color: #987543; font: 400 34px var(--serif); }
+    .closing-section .section-heading { max-width: 770px; margin-inline: auto; }
+    .closing-note { max-width: 530px; margin: 24px auto 0; color: var(--muted); font: 400 19px/1.65 var(--serif); }
+    .closing-names { margin: 37px 0 0; color: var(--pine); font: italic 39px var(--serif); }
+    .closing-note-small { margin-top: 25px; color: #8b806e; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+    .share-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .quiet-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 43px; padding: 0 15px; background: transparent;
+      border: 1px solid #c7ae81; color: var(--pine);
+      cursor: pointer; font-size: 8px; letter-spacing: .16em; text-transform: uppercase;
+      transition: color .2s, background .2s;
     }
-    .credit strong { color: var(--gold-light); font-weight: 500; }
-    @media (max-width: 680px) {
-      .page-shell { width: min(100% - 14px, 1120px); margin: 7px auto; }
-      .topbar { inset: 22px 22px auto; font-size: 8px; letter-spacing: .13em; }
-      .hero { min-height: 700px; padding: 90px 13px 70px; }
-      .arch { padding: 60px 15px 38px; }
-      .hero-copy { font-size: 16px; }
-      .content { padding: 62px 17px 50px; }
-      .details { grid-template-columns: 1fr; }
-      .detail { min-height: auto; padding: 23px 15px; }
-      .countdown-wrap { margin-top: 47px; }
-      .time-number { font-size: 34px; }
-      .time-label { font-size: 8px; letter-spacing: .1em; }
-      .venue { grid-template-columns: 1fr; }
-      .venue-art { min-height: 220px; }
-      .venue-arch { width: 120px; height: 160px; font-size: 38px; }
-      .venue-copy { padding: 34px 25px 40px; }
-      .venue-copy h3 { font-size: 38px; }
+    .quiet-button:hover { color: var(--sand); background: var(--pine); border-color: var(--pine); }
+    .site-footer { padding: 30px 20px; text-align: center; color: rgba(244,237,223,.66); background: #0a211f; font-size: 8px; letter-spacing: .18em; text-transform: uppercase; }
+    .site-footer strong { color: var(--gold-pale); font-weight: 500; }
+    .toast {
+      position: fixed; z-index: 80; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+      padding: 12px 17px; color: var(--sand); background: var(--pine);
+      border: 1px solid rgba(201,166,106,.5); font-size: 11px; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    [data-reveal].visible { opacity: 1; transform: none; }
+
+    @media (max-width: 850px) {
+      .shell { width: min(100% - 36px, var(--content)); }
+      .hero { min-height: auto; }
+      .hero-inner { grid-template-columns: 1fr .9fr; gap: 12px; padding-top: 145px; padding-bottom: 110px; }
+      .hero-art { min-height: 450px; }
+      .welcome-grid { grid-template-columns: .7fr 1.3fr; gap: 42px; }
+      .event-layout { grid-template-columns: .7fr 1.3fr; }
+      .date-tile { padding: 26px; }
+      .venue-grid { grid-template-columns: 1fr 1fr; }
+      .venue-copy { padding-inline: 34px; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 70px; }
+      .shell { width: min(100% - 34px, var(--content)); }
+      .gate-stage { min-height: 500px; height: min(82svh, 650px); }
+      .gate-arch { width: 82%; height: 78%; }
+      .gate-seal { top: 24%; width: 65px; height: 65px; font-size: 28px; }
+      .gate-copy { margin-top: 53px; }
+      .gate-foot { font-size: 7px; letter-spacing: .16em; }
+      .nav-inner { min-height: 67px; }
+      .brand { font-size: 21px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 8px; letter-spacing: .1em; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 10px 11px; }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 145px; padding-bottom: 100px; }
+      .hero-copy { text-align: center; margin-inline: auto; }
+      .overline { justify-content: center; }
+      .overline::before { display: none; }
+      .hero h1 { font-size: clamp(69px, 19vw, 100px); margin-top: 25px; }
+      .hero-sub { margin-inline: auto; max-width: 360px; font-size: 18px; }
+      .hero-meta, .hero-actions { justify-content: center; }
+      .hero-meta { font-size: 8px; gap: 11px; }
+      .hero-art { min-height: 300px; margin-top: 12px; }
+      .hero-art svg { width: min(88%, 380px); }
+      .art-caption { right: 2px; font-size: 7px; }
+      .hero-bottom { font-size: 7px; letter-spacing: .13em; }
+      .section { padding: 82px 0; }
+      .welcome-grid { grid-template-columns: 1fr; gap: 43px; }
+      .welcome-stamp { width: 230px; grid-row: 2; }
+      .stamp-center strong { font-size: 60px; }
+      .welcome-copy { text-align: center; }
+      .welcome-copy .section-heading { margin-inline: auto; }
+      .welcome-copy p:last-child { margin-inline: auto; }
+      .event-layout { grid-template-columns: 1fr; margin-top: 38px; }
+      .date-tile { min-height: 260px; padding: 28px; }
+      .date-number { font-size: 130px; }
+      .event-info { grid-template-columns: 1fr 1fr; }
+      .info-card { min-height: 150px; padding: 21px; }
+      .info-value { font-size: 25px; }
+      .countdown-panel { align-items: flex-start; flex-direction: column; gap: 25px; padding: 23px 20px; }
+      .countdown { width: 100%; justify-content: space-between; gap: 5px; }
+      .count-num { font-size: 34px; }
+      .venue-grid { grid-template-columns: 1fr; }
+      .venue-art { min-height: 345px; }
+      .venue-art::before { width: 330px; height: 330px; }
+      .venue-copy { padding: 64px 26px 72px; }
+      .closing-section { padding: 88px 20px 78px; }
+      .closing-names { font-size: 34px; }
+    }
+    @media (max-width: 370px) {
+      .hero-meta { flex-wrap: wrap; }
+      .event-info { grid-template-columns: 1fr; }
+      .info-card { min-height: 125px; }
+      .count-unit { min-width: 38px; }
+      .count-num { font-size: 30px; }
+      .count-label { font-size: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body>
-  <main class="page-shell">
-    <div class="ornate-frame">
-      <div class="topbar">
-        <span>A celebration of togetherness</span>
-        <span>29 · 01 · 2027</span>
+<body class="gate-locked">
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="intro-gate" id="introGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-stage">
+      <div class="gate-arch" aria-hidden="true"></div>
+      <svg class="gate-ornament" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4C59 21 77 24 95 50C77 76 59 79 50 96C41 79 23 76 5 50C23 24 41 21 50 4Z" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M50 18C58 31 69 37 82 50C69 63 58 69 50 82C42 69 31 63 18 50C31 37 42 31 50 18Z" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="50" cy="50" r="6" fill="currentColor"/>
+      </svg>
+      <div class="gate-seal" aria-hidden="true">A <span style="font-size:17px">&amp;</span> N</div>
+      <div class="gate-copy">
+        <div class="gate-kicker">A note from our families</div>
+        <h2 class="gate-title" id="gateTitle">Ajay <span class="gate-amp">&amp;</span> Neha</h2>
+        <div class="gate-date">29 January 2027 · Deltin Daman</div>
+        <button class="open-button" id="openInvitation" type="button">Enter the celebration <span aria-hidden="true">↗</span></button>
       </div>
-
-      <header class="hero">
-        <div class="hero-inner">
-          <div class="arch">
-            <p class="toran" aria-hidden="true">✧ ❀ ✧ ❀ ✧</p>
-            <p class="eyebrow">Together with our families</p>
-            <h1>Ajay <span class="amp">&amp;</span> Neha</h1>
-            <div class="hero-rule"></div>
-            <p class="hero-copy">With grateful hearts and great joy, we invite you to be part of a beautiful new beginning as we celebrate our engagement.</p>
-            <p class="hero-date">Friday · 29 January 2027</p>
-          </div>
-        </div>
-        <svg class="palace" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Decorative silhouette inspired by Rajasthani palace architecture">
-          <g fill="currentColor">
-            <path d="M0 230V166h70v-30h35v30h25V112h36v-24h17v24h33v54h51v-34h25v-29h18v29h25v34h47V96h22V67h15V42h12V67h15v29h22v70h48v-47h20V88h15V57h13V32h12V57h13v31h20v78h58v-42h28V97h17V76h12V57h12v19h13v21h27v69h60V132h22v-27h16V86h13V62h13V86h16v19h22v27h32v98H0Z"/>
-            <path d="M0 184h1440v46H0z"/>
-            <path d="M75 136q17-35 34 0v30H75zm315-40q17-35 34 0v70h-34zm195-39q17-36 34 0v109h-34zm259 29q17-35 34 0v80h-34zm250 0q17-35 34 0v80h-34z" fill="#4b1721"/>
-            <path d="M442 230v-76q14-25 28 0v76zm213 0v-57q14-25 28 0v57zm215 0v-77q14-25 28 0v77zm213 0v-55q14-25 28 0v55z" fill="#4b1721"/>
-          </g>
-          <path d="M0 183H1440M0 192H1440" stroke="#dfc38c" stroke-opacity=".45" fill="none"/>
-        </svg>
-        <div class="hero-caption">An evening made special by your presence</div>
-      </header>
-
-      <section class="content" aria-labelledby="celebration-title">
-        <p class="section-kicker">The beginning of forever</p>
-        <h2 class="section-title" id="celebration-title">A royal little celebration</h2>
-        <p class="intro">Two families, two hearts, and one wonderful occasion. Your presence will make this moment even more memorable.</p>
-        <div class="divider" aria-hidden="true">❖</div>
-
-        <div class="details" aria-label="Engagement event details">
-          <div class="detail">
-            <div class="detail-icon" aria-hidden="true">✧</div>
-            <span class="detail-label">The date</span>
-            <span class="detail-value">29 January 2027</span>
-            <span class="detail-small">Friday</span>
-          </div>
-          <div class="detail">
-            <div class="detail-icon" aria-hidden="true">◷</div>
-            <span class="detail-label">Guest arrival</span>
-            <span class="detail-value">5:00 PM</span>
-            <span class="detail-small">Indian Standard Time</span>
-          </div>
-          <div class="detail">
-            <div class="detail-icon" aria-hidden="true">⌖</div>
-            <span class="detail-label">The venue</span>
-            <span class="detail-value">Deltin Daman</span>
-            <span class="detail-small">Daman, India</span>
-          </div>
-        </div>
-
-        <div class="countdown-wrap">
-          <h3 class="countdown-title">Counting the moments</h3>
-          <div class="countdown" id="countdown" aria-live="off">
-            <div class="time-unit"><span class="time-number" id="days">--</span><span class="time-label">Days</span></div>
-            <div class="time-unit"><span class="time-number" id="hours">--</span><span class="time-label">Hours</span></div>
-            <div class="time-unit"><span class="time-number" id="minutes">--</span><span class="time-label">Minutes</span></div>
-            <div class="time-unit"><span class="time-number" id="seconds">--</span><span class="time-label">Seconds</span></div>
-          </div>
-        </div>
-
-        <section class="venue" aria-labelledby="venue-title">
-          <div class="venue-art">
-            <div class="venue-arch" aria-hidden="true">A <small>✦ N</small></div>
-          </div>
-          <div class="venue-copy">
-            <p class="section-kicker">Where we meet</p>
-            <h3 id="venue-title">Deltin Daman</h3>
-            <p>Daman, India<br>We look forward to welcoming you for an evening of celebration.</p>
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Deltin+Daman" target="_blank" rel="noopener noreferrer">View location <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-
-        <section class="rsvp" aria-labelledby="rsvp-title">
-          <p class="section-kicker">Kindly take note</p>
-          <h2 class="section-title" id="rsvp-title">Your presence is our present</h2>
-          <p>We cannot wait to celebrate this special day with you. RSVP details will be shared soon.</p>
-          <div class="signature">With love, Ajay &amp; Neha</div>
-        </section>
-      </section>
-
-      <footer class="credit">Ajay Singh <strong>·</strong> CEO, Sheetal Electrotech <strong>·</strong> Neha Singh</footer>
+      <div class="gate-door left" aria-hidden="true"></div>
+      <div class="gate-door right" aria-hidden="true"></div>
+      <div class="gate-foot">An evening of grace · 5 o'clock</div>
     </div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="#home" aria-label="Ajay and Neha, home"><span class="brand-mark">A<span style="font-size:11px">&amp;</span>N</span><span>Ajay <i style="font-style:italic;color:var(--gold-pale)">&amp;</i> Neha</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#celebration">The occasion</a>
+        <a href="#details">Details</a>
+        <a href="#venue">The venue</a>
+        <a class="nav-cta" href="#rsvp">Be our guest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="overline">A royal evening by the coast</div>
+          <h1 id="heroTitle">Ajay <span>&amp;</span> Neha</h1>
+          <p class="hero-sub">With our families, we invite you to witness the beginning of a beautiful new chapter.</p>
+          <div class="hero-meta"><span>Friday, 29 January 2027</span><i></i><span>5:00 PM</span></div>
+          <div class="hero-actions">
+            <a class="primary-link" href="#details">Discover the evening <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#venue">Explore the venue</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Original illustration of a Rajput-inspired jharokha arch and ornamental peacock feather">
+          <svg viewBox="0 0 600 660" role="img" aria-labelledby="artTitle artDesc">
+            <title id="artTitle">The royal jharokha</title>
+            <desc id="artDesc">A delicate architectural arch with a rising sun, ornamental latticework and peacock-feather detailing.</desc>
+            <defs>
+              <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ead7ae"/><stop offset=".52" stop-color="#c49a59"/><stop offset="1" stop-color="#f1dfb8"/>
+              </linearGradient>
+              <radialGradient id="sunGlow"><stop offset="0" stop-color="#e4c68f" stop-opacity=".42"/><stop offset="1" stop-color="#e4c68f" stop-opacity="0"/></radialGradient>
+              <pattern id="lattice" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 0L24 24M24 0L0 24" stroke="#dfc796" stroke-width=".7" opacity=".5"/>
+                <circle cx="12" cy="12" r="2" fill="#dfc796" opacity=".45"/>
+              </pattern>
+            </defs>
+            <circle cx="310" cy="255" r="220" fill="url(#sunGlow)"/>
+            <circle cx="310" cy="254" r="117" fill="none" stroke="#d9bd87" stroke-width=".8" opacity=".65"/>
+            <circle cx="310" cy="254" r="132" fill="none" stroke="#d9bd87" stroke-width=".6" stroke-dasharray="2 8" opacity=".45"/>
+            <path d="M95 610V310C95 181 191 82 310 82S525 181 525 310V610" fill="none" stroke="url(#archGold)" stroke-width="2"/>
+            <path d="M116 610V312C116 194 202 104 310 104S504 194 504 312V610" fill="none" stroke="#d8bb83" stroke-width=".8" opacity=".8"/>
+            <path d="M145 610V315C145 211 216 135 310 135S475 211 475 315V610" fill="none" stroke="#d8bb83" stroke-width=".8" opacity=".35"/>
+            <path d="M95 310Q95 82 310 82Q525 82 525 310" fill="none" stroke="#f0dfbd" stroke-width="1" stroke-dasharray="3 7"/>
+            <path d="M160 610V360Q160 225 310 225Q460 225 460 360V610" fill="url(#lattice)" opacity=".72"/>
+            <path d="M160 610V360Q160 225 310 225Q460 225 460 360V610" fill="none" stroke="#d8bb83" stroke-width="1"/>
+            <path d="M205 610V370Q205 272 310 272Q415 272 415 370V610" fill="none" stroke="#d8bb83" stroke-width=".8" opacity=".7"/>
+            <path d="M255 610V384Q255 323 310 323Q365 323 365 384V610" fill="none" stroke="#d8bb83" stroke-width=".8" opacity=".5"/>
+            <path d="M95 352H525M95 430H525M95 508H525M95 586H525" stroke="#d8bb83" stroke-width=".7" opacity=".33"/>
+            <g fill="none" stroke="#e5c991" stroke-width="1">
+              <path d="M80 610H540M110 619H510M135 628H485"/>
+              <path d="M72 330q-22-12-20-38q20 7 24 25q4-28 31-36q-2 30-29 44"/>
+              <path d="M548 330q22-12 20-38q-20 7-24 25q-4-28-31-36q2 30 29 44"/>
+              <path d="M175 164q-25-31-3-53q20 19 9 39q21-33 52-22q-9 30-42 34"/>
+              <path d="M445 164q25-31 3-53q-20 19-9 39q-21-33-52-22q9 30 42 34"/>
+            </g>
+            <g transform="translate(405 100) rotate(19)">
+              <path d="M0 0C65-42 108 18 70 74C47 107 11 112-18 143" fill="none" stroke="#d6b878" stroke-width="1.4"/>
+              <path d="M4 0C43-11 71 14 58 44C47 70 18 80-4 95C-25 108-32 128-18 143" fill="none" stroke="#b6a46b" stroke-width=".9"/>
+              <ellipse cx="43" cy="34" rx="13" ry="23" fill="#2e6c60" stroke="#d9bd87" stroke-width="1" transform="rotate(25 43 34)"/>
+              <ellipse cx="43" cy="34" rx="6" ry="13" fill="#c9a66a" transform="rotate(25 43 34)"/>
+              <circle cx="43" cy="34" r="3" fill="#163d38"/>
+              <path d="M15 26q-23-17-29-38M29 55q-37 5-49 25M58 59q28 9 36 29" fill="none" stroke="#d9bd87" stroke-width=".8"/>
+            </g>
+            <g fill="#e5cc9c">
+              <circle cx="95" cy="310" r="3"/><circle cx="525" cy="310" r="3"/>
+              <circle cx="310" cy="82" r="4"/><circle cx="160" cy="360" r="2.5"/><circle cx="460" cy="360" r="2.5"/>
+            </g>
+            <g stroke="#d9bd87" fill="none" opacity=".75">
+              <path d="M275 60q35-35 70 0q-35 33-70 0Z"/>
+              <path d="M310 29V91M279 60H341M289 39l42 42M331 39l-42 42"/>
+            </g>
+          </svg>
+          <div class="art-caption">A little Rajputana, a little romance</div>
+        </div>
+      </div>
+      <div class="shell hero-bottom"><span>With the blessings of our families</span><span class="scroll-cue">Scroll to explore</span></div>
+    </section>
+
+    <section class="section welcome-section" id="celebration">
+      <div class="shell welcome-grid">
+        <div class="welcome-stamp" data-reveal aria-hidden="true">
+          <div class="stamp-center"><strong>A <i style="font-size:42px;font-weight:400">&amp;</i> N</strong><span>One beautiful beginning</span></div>
+        </div>
+        <div class="welcome-copy" data-reveal>
+          <div class="section-kicker">A note to our favourite people</div>
+          <h2 class="section-heading">An evening to celebrate <em>together.</em></h2>
+          <div class="motif-divider" aria-hidden="true"><span>✧</span></div>
+          <p>Some moments become even more meaningful when shared with the people who matter. We would be delighted to have you with us as we celebrate this special milestone and begin a new chapter surrounded by warmth, laughter and good wishes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section event-section" id="details">
+      <div class="shell">
+        <div class="centered" data-reveal>
+          <div class="section-kicker">Mark the date</div>
+          <h2 class="section-heading">The details of <em>the evening.</em></h2>
+          <p class="section-intro">The day, the hour and the place. We look forward to welcoming you.</p>
+        </div>
+        <div class="event-layout" data-reveal>
+          <div class="date-tile">
+            <div class="date-top">Please save the date · Friday</div>
+            <div><div class="date-number">29</div><div class="date-month">JANUARY 2027</div></div>
+            <div class="date-bottom">A day to remember</div>
+          </div>
+          <div class="event-info">
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">◷</div>
+              <div class="info-label">Guest arrival</div>
+              <div class="info-value">5:00 PM</div>
+              <div class="info-note">Indian Standard Time</div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">✧</div>
+              <div class="info-label">The occasion</div>
+              <div class="info-value">Engagement</div>
+              <div class="info-note">Ajay Singh &amp; Neha Singh</div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">⌖</div>
+              <div class="info-label">The venue</div>
+              <div class="info-value">Deltin Daman</div>
+              <div class="info-note">Daman, India</div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">❖</div>
+              <div class="info-label">The invitation</div>
+              <div class="info-value">Be our guest</div>
+              <div class="info-note">Your presence would mean so much.</div>
+            </div>
+          </div>
+        </div>
+        <div class="countdown-panel" data-reveal>
+          <div class="countdown-copy"><small>Until we celebrate</small>The anticipation begins.</div>
+          <div class="countdown" id="countdown" aria-label="Countdown to the engagement">
+            <div class="count-unit"><span class="count-num" id="days">--</span><span class="count-label">Days</span></div>
+            <div class="count-unit"><span class="count-num" id="hours">--</span><span class="count-label">Hours</span></div>
+            <div class="count-unit"><span class="count-num" id="minutes">--</span><span class="count-label">Minutes</span></div>
+            <div class="count-unit"><span class="count-num" id="seconds">--</span><span class="count-label">Seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="venue-section" id="venue">
+      <div class="venue-grid">
+        <div class="venue-art" data-reveal>
+          <svg viewBox="0 0 520 500" role="img" aria-label="Decorative Rajput-inspired pavilion above stylised coastal waves">
+            <defs>
+              <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4b77d" stop-opacity=".1"/><stop offset="1" stop-color="#d4b77d" stop-opacity=".01"/></linearGradient>
+            </defs>
+            <circle cx="260" cy="205" r="140" fill="none" stroke="#d9bd87" stroke-opacity=".55"/>
+            <circle cx="260" cy="205" r="153" fill="none" stroke="#d9bd87" stroke-opacity=".2" stroke-dasharray="2 8"/>
+            <path d="M260 60V350M115 205H405M158 103L362 307M362 103L158 307" stroke="#d9bd87" stroke-opacity=".28" stroke-width="1"/>
+            <path d="M135 344V225Q135 106 260 106Q385 106 385 225V344" fill="none" stroke="#e7d1a3" stroke-width="2"/>
+            <path d="M153 344V227Q153 125 260 125Q367 125 367 227V344" fill="none" stroke="#c9a66a" stroke-width="1"/>
+            <path d="M185 344V237Q185 155 260 155Q335 155 335 237V344" fill="none" stroke="#c9a66a" stroke-width="1"/>
+            <path d="M205 344V244Q205 178 260 178Q315 178 315 244V344" fill="none" stroke="#e7d1a3" stroke-opacity=".65"/>
+            <path d="M112 344H408M90 356H430M120 368H400" stroke="#c9a66a" stroke-width="1"/>
+            <path d="M115 225q-25-22-8-49q21 9 19 34q17-28 42-19q-10 27-39 31M405 225q25-22 8-49q-21 9-19 34q-17-28-42-19q10 27 39 31" fill="none" stroke="#e7d1a3"/>
+            <path d="M75 401c50-23 94-23 144 0s94 23 144 0 94-23 82-20M62 426c60-26 108-26 166 0s106 26 166 0 84-21 106-8" fill="none" stroke="#d5b67a" stroke-width="1.3" opacity=".8"/>
+            <path d="M86 447c54-17 98-17 151 0s98 17 151 0 90-17 116-10" fill="none" stroke="#d5b67a" stroke-width=".8" opacity=".45"/>
+            <path d="M0 380q70-15 140 0t140 0 140 0 100 0v120H0Z" fill="url(#sea)"/>
+            <g fill="#e7d1a3">
+              <circle cx="260" cy="106" r="3"/><circle cx="135" cy="225" r="3"/><circle cx="385" cy="225" r="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="venue-copy" data-reveal>
+          <div class="section-kicker">The setting</div>
+          <h2 class="section-heading">Meet us at <em>Deltin Daman.</em></h2>
+          <p class="section-intro">A special evening deserves a memorable setting. We look forward to celebrating this occasion with you in Daman.</p>
+          <div class="venue-address">Deltin Daman · Daman, India</div>
+          <div class="venue-actions">
+            <a class="map-button" href="https://www.google.com/maps/search/?api=1&amp;query=Deltin+Daman" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+            <span class="map-caption">Opens Google Maps</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section" id="rsvp">
+      <div data-reveal>
+        <div class="closing-emblem" aria-hidden="true">✧</div>
+        <div class="section-kicker">A little note before we meet</div>
+        <h2 class="section-heading">Your presence will make our day <em>complete.</em></h2>
+        <p class="closing-note">We hope you can join us for this cherished celebration. RSVP details will be shared soon.</p>
+        <div class="closing-names">With love, Ajay &amp; Neha</div>
+        <div class="closing-note-small">29 January 2027 · 5:00 PM · Deltin Daman</div>
+        <div class="share-row">
+          <button class="quiet-button" id="copyDetails" type="button">Copy event details <span aria-hidden="true">↗</span></button>
+          <button class="quiet-button" id="shareInvite" type="button">Share invitation <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">Ajay Singh <strong>·</strong> CEO, Sheetal Electrotech <strong>·</strong> Neha Singh</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     (() => {
+      const gate = document.getElementById("introGate");
+      const openButton = document.getElementById("openInvitation");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const openGate = () => {
+        gate.classList.add("opening");
+        document.body.classList.remove("gate-locked");
+        window.setTimeout(() => {
+          gate.classList.add("opened");
+          gate.setAttribute("aria-hidden", "true");
+        }, prefersReducedMotion ? 0 : 1050);
+      };
+      openButton.addEventListener("click", openGate);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !gate.classList.contains("opened")) openGate();
+      });
+
       const eventTime = new Date("2027-01-29T17:00:00+05:30").getTime();
-      const fields = {
+      const countFields = {
         days: document.getElementById("days"),
         hours: document.getElementById("hours"),
         minutes: document.getElementById("minutes"),
         seconds: document.getElementById("seconds")
       };
+      const countdownTitle = document.querySelector(".countdown-copy");
       const updateCountdown = () => {
         const remaining = eventTime - Date.now();
         if (remaining <= 0) {
-          Object.values(fields).forEach((field) => { field.textContent = "00"; });
-          document.querySelector(".countdown-title").textContent = "Today is the day";
+          Object.values(countFields).forEach((field) => { field.textContent = "00"; });
+          countdownTitle.innerHTML = "<small>It's time</small>Today is the day.";
           return;
         }
         const values = {
@@ -350,11 +671,59 @@
           seconds: Math.floor((remaining % 60000) / 1000)
         };
         Object.entries(values).forEach(([key, value]) => {
-          fields[key].textContent = String(value).padStart(2, "0");
+          countFields[key].textContent = String(value).padStart(2, "0");
         });
       };
       updateCountdown();
       window.setInterval(updateCountdown, 1000);
+
+      const toast = document.getElementById("toast");
+      let toastTimer;
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+      };
+      const invitationText = "Ajay Singh & Neha Singh — Engagement\nFriday, 29 January 2027\nGuest arrival: 5:00 PM IST\nVenue: Deltin Daman, Daman, India";
+      document.getElementById("copyDetails").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(invitationText);
+          showToast("Event details copied.");
+        } catch {
+          showToast("Please copy the event details manually: 29 January 2027, 5 PM, Deltin Daman.");
+        }
+      });
+      document.getElementById("shareInvite").addEventListener("click", async () => {
+        const shareData = { title: "Ajay & Neha — Engagement", text: invitationText, url: window.location.href };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(window.location.href);
+            showToast("Invitation link copied.");
+          } else {
+            showToast("Use your browser's address bar to share this invitation.");
+          }
+        } catch (error) {
+          if (error && error.name !== "AbortError") showToast("Unable to open sharing on this device.");
+        }
+      });
+
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("visible"));
+      }
     })();
   </script>
 </body>
