@@ -657,6 +657,101 @@
       .craft-art svg { max-height: 270px; }
       .craft-section { padding: 82px 0; }
     }
+  
+    /* Full-screen palace reveal: the carved doors now open onto an illustrated courtyard */
+    .entrance { padding: 0; overflow: hidden; background: #0b211a; }
+    .entrance-stage {
+      width: 100%; height: 100svh; min-height: 560px; max-width: none;
+      background: #102b24; box-shadow: none;
+    }
+    .entrance-stage::before { inset: 14px; border-color: rgba(230,201,142,.72); }
+    .entrance-stage::after { inset: 23px; border-color: rgba(230,201,142,.25); }
+    .entrance-scene {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 42%, #315e4c, #10271f 78%);
+      transition: filter 1.3s ease, transform 1.8s cubic-bezier(.2,.65,.2,1);
+    }
+    .entrance-scene > svg { display: block; width: 100%; height: 100%; }
+    .entrance-scene::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg,rgba(4,18,13,.55),transparent 24%,transparent 76%,rgba(4,18,13,.55)),
+        linear-gradient(0deg,rgba(4,18,13,.58),transparent 38%,rgba(4,18,13,.24));
+      pointer-events: none;
+    }
+    .scene-lantern {
+      position: absolute; z-index: 2; top: 10%; width: clamp(42px,5vw,76px);
+      filter: drop-shadow(0 0 24px rgba(255,205,120,.32));
+      transform-origin: 50% 0; animation: lanternSway 5.8s ease-in-out infinite alternate;
+    }
+    .scene-lantern svg { display:block; width:100%; height:auto; }
+    .scene-lantern-left { left: 7.5%; }
+    .scene-lantern-right { right: 7.5%; top: 15%; animation-delay: -2.8s; animation-duration: 6.6s; }
+    .entrance-petals { position:absolute; inset:0; z-index:6; overflow:hidden; pointer-events:none; }
+    .entrance-petals i {
+      position:absolute; top:-8%; left:var(--x); width:10px; height:16px;
+      border-radius: 90% 8% 90% 8%; background:linear-gradient(145deg,#f4d6a2,#b77b52);
+      opacity:.66; filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));
+      animation: petalFall var(--duration) linear var(--delay) infinite;
+    }
+    .entrance-petals i:nth-child(3n) { width:7px; height:12px; opacity:.48; }
+    .entrance-petals i:nth-child(2n) { background:linear-gradient(145deg,#f6e4be,#d39b78); }
+    .entrance-glint {
+      position:absolute; z-index:1; left:50%; top:35%; width:min(78vw,1100px); aspect-ratio:1;
+      transform:translate(-50%,-50%); border-radius:50%;
+      background:radial-gradient(circle,rgba(242,211,157,.12),transparent 68%);
+      pointer-events:none;
+    }
+    .door-arch { z-index: 3; width: min(82vw, 1300px); top: 3.5vh; bottom: 3vh; border-color: rgba(230,201,142,.8); }
+    .door-arch::before { border-color: rgba(230,201,142,.33); }
+    .door-leaf {
+      top: 7vh; bottom: 4vh; background:#194738;
+      box-shadow: inset 0 0 55px rgba(0,0,0,.48), 0 0 32px rgba(0,0,0,.12);
+    }
+    .door-leaf.left { border-right-color:#e6c98e; }
+    .door-leaf.right { border-left-color:#e6c98e; }
+    .door-topper { top: 3.2vh; }
+    .entrance-copy { width: min(88%, 560px); margin-top: 4vh; }
+    .entrance-mark { background: rgba(13,39,31,.85); }
+    .entrance-title { font-size: clamp(52px, 6vw, 88px); }
+    .entrance-date { letter-spacing: .24em; }
+    .open-invite { box-shadow: 0 8px 30px rgba(0,0,0,.22); }
+    .entrance-foot { bottom: max(28px, env(safe-area-inset-bottom)); }
+    .entrance.opening .entrance-scene { filter:brightness(1.12) saturate(1.08); transform:scale(1.035); }
+    .entrance.opening .entrance-glint { opacity:0; transition:opacity .7s ease; }
+    @keyframes lanternSway { from { transform:rotate(-3deg) translateY(0); } to { transform:rotate(3deg) translateY(8px); } }
+    @keyframes petalFall {
+      0% { transform:translate3d(0,-8vh,0) rotate(0deg); }
+      35% { transform:translate3d(calc(var(--drift) * .35),32vh,0) rotate(150deg); }
+      70% { transform:translate3d(calc(var(--drift) * -.25),72vh,0) rotate(285deg); }
+      100% { transform:translate3d(var(--drift),112vh,0) rotate(430deg); }
+    }
+    @media(max-width:760px) {
+      .entrance-stage { min-height: 100svh; }
+      .entrance-stage::before { inset: 8px; }
+      .entrance-stage::after { inset: 15px; }
+      .door-arch { width: 94%; top: 4vh; bottom: 3.5vh; }
+      .door-leaf { top: 6vh; bottom: 4vh; }
+      .door-topper { width: 92px; height: 64px; top: 3.8vh; }
+      .entrance-copy { margin-top: 3vh; width: min(88%, 420px); }
+      .entrance-title { font-size: clamp(47px, 11vw, 70px); }
+      .entrance-date { font-size: 8px; line-height: 1.7; letter-spacing: .15em; }
+      .scene-lantern { top: 9%; width: 44px; }
+      .scene-lantern-right { top: 13%; }
+      .entrance-foot { bottom: max(18px, env(safe-area-inset-bottom)); padding-inline: 25px; line-height: 1.7; }
+      .entrance-petals i { width: 7px; height: 11px; }
+    }
+    @media(max-width:420px) {
+      .entrance-mark { width: 48px; height: 48px; margin-bottom: 14px; font-size: 18px; }
+      .entrance-kicker { font-size: 7px; letter-spacing: .25em; }
+      .entrance-title { margin: 13px 0 7px; }
+      .open-invite { min-height: 46px; padding-inline: 17px; font-size: 8px; }
+      .entrance-foot { font-size: 6px; letter-spacing: .2em; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .scene-lantern, .entrance-petals i { animation:none !important; }
+      .entrance-scene, .door-leaf, .entrance-copy { transition:none !important; }
+    }
+
   </style>
 </head>
 <body class="gate-locked">
@@ -664,6 +759,140 @@
 
   <div class="entrance" id="entrance" role="dialog" aria-modal="true" aria-labelledby="entranceTitle">
     <div class="entrance-stage">
+
+      <div class="entrance-scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="gateSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102b24"/><stop offset=".48" stop-color="#1b4b3e"/><stop offset="1" stop-color="#234f43"/></linearGradient>
+            <linearGradient id="gateStone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6c994"/><stop offset=".52" stop-color="#bd925d"/><stop offset="1" stop-color="#77513a"/></linearGradient>
+            <linearGradient id="gateShadow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#27473b"/><stop offset="1" stop-color="#10251e"/></linearGradient>
+            <linearGradient id="gateFloor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#365b4b"/><stop offset="1" stop-color="#10271f"/></linearGradient>
+            <radialGradient id="gateGlow"><stop stop-color="#f3d9a4" stop-opacity=".5"/><stop offset="1" stop-color="#f3d9a4" stop-opacity="0"/></radialGradient>
+            <pattern id="gateJali" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M0 0L22 22M22 0L0 22" stroke="#f1d6a4" stroke-width="1" opacity=".55"/>
+              <circle cx="11" cy="11" r="2" fill="#f1d6a4" opacity=".6"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="1000" fill="url(#gateSky)"/>
+          <ellipse cx="800" cy="385" rx="550" ry="370" fill="url(#gateGlow)"/>
+          <g fill="#f3d9a4" opacity=".65">
+            <circle cx="195" cy="165" r="2"/><circle cx="280" cy="105" r="1.5"/><circle cx="405" cy="205" r="2"/>
+            <circle cx="1190" cy="145" r="2"/><circle cx="1325" cy="210" r="1.5"/><circle cx="1450" cy="112" r="2"/>
+            <circle cx="640" cy="130" r="1.5"/><circle cx="965" cy="180" r="1.5"/>
+          </g>
+          <circle cx="800" cy="255" r="92" fill="#f0d6a2" opacity=".12"/>
+          <circle cx="800" cy="255" r="67" fill="#f0d6a2" opacity=".2"/>
+          <path d="M0 560Q170 440 335 525T690 505T1050 520T1390 475T1600 535V790H0Z" fill="#183b31" opacity=".9"/>
+          <path d="M0 620Q220 500 430 590T830 565T1250 580T1600 555V820H0Z" fill="#214b3c"/>
+          <!-- palace terraces and lower wings -->
+          <path d="M160 770V520H1440V770Z" fill="url(#gateStone)" stroke="#e8cd9a" stroke-width="4"/>
+          <path d="M125 528H1475L1440 493H160Z" fill="#8c6846" stroke="#e9ce9c" stroke-width="3"/>
+          <path d="M185 555H1415V770H185Z" fill="#b98e5a" opacity=".5"/>
+          <path d="M210 600H1390M210 625H1390" stroke="#f1d8ab" stroke-width="3" opacity=".5"/>
+          <!-- central pavilion -->
+          <path d="M510 590V360H1090V590Z" fill="#ddbd86" stroke="#f0d7a8" stroke-width="4"/>
+          <path d="M480 365H1120L1088 330H512Z" fill="#8b6545" stroke="#f0d7a8" stroke-width="3"/>
+          <path d="M550 335Q800 285 1050 335" fill="none" stroke="#f3d9a8" stroke-width="3"/>
+          <!-- main dome -->
+          <path d="M642 356Q650 190 800 145Q950 190 958 356Z" fill="url(#gateStone)" stroke="#f2d8a7" stroke-width="4"/>
+          <path d="M688 353Q698 220 800 186Q902 220 912 353" fill="none" stroke="#896344" stroke-width="3"/>
+          <path d="M727 347Q735 244 800 222Q865 244 873 347" fill="none" stroke="#f1d6a5" stroke-width="2" opacity=".8"/>
+          <path d="M800 145V100M783 117Q800 91 817 117M800 100L800 78" fill="none" stroke="#f0d4a0" stroke-width="4"/>
+          <circle cx="800" cy="76" r="7" fill="#f0d4a0"/>
+          <!-- flanking domes -->
+          <g fill="url(#gateStone)" stroke="#f0d7aa" stroke-width="3">
+            <path d="M330 520Q337 398 430 355Q523 398 530 520Z"/>
+            <path d="M1070 520Q1077 398 1170 355Q1263 398 1270 520Z"/>
+          </g>
+          <g fill="none" stroke="#8f6847" stroke-width="2">
+            <path d="M360 517Q365 420 430 392Q495 420 500 517M1100 517Q1105 420 1170 392Q1235 420 1240 517"/>
+            <path d="M430 355V323M1170 355V323"/>
+          </g>
+          <g fill="#f0d7aa"><circle cx="430" cy="320" r="5"/><circle cx="1170" cy="320" r="5"/></g>
+          <!-- side chhatris -->
+          <g fill="url(#gateStone)" stroke="#f1d7aa" stroke-width="3">
+            <path d="M205 545V420H335V545Z"/><path d="M190 420Q270 320 350 420Z"/>
+            <path d="M1265 545V420H1395V545Z"/><path d="M1250 420Q1330 320 1410 420Z"/>
+          </g>
+          <g fill="none" stroke="#8e6948" stroke-width="2">
+            <path d="M231 542V445Q270 385 309 445V542M1291 542V445Q1330 385 1369 445V542"/>
+            <path d="M270 420V388M1330 420V388"/>
+          </g>
+          <!-- ornate arcade -->
+          <g fill="url(#gateShadow)" stroke="#f2d9ab" stroke-width="3">
+            <path d="M545 585V475Q545 405 610 405Q675 405 675 475V585Z"/>
+            <path d="M690 585V475Q690 405 755 405Q820 405 820 475V585Z"/>
+            <path d="M780 585V475Q780 405 845 405Q910 405 910 475V585Z"/>
+            <path d="M925 585V475Q925 405 990 405Q1055 405 1055 475V585Z"/>
+          </g>
+          <g fill="url(#gateJali)" stroke="#f2d9ab" stroke-width="2">
+            <path d="M225 545V465Q225 435 270 435Q315 435 315 465V545Z"/>
+            <path d="M1285 545V465Q1285 435 1330 435Q1375 435 1375 465V545Z"/>
+            <path d="M360 580V475Q360 430 410 430Q460 430 460 475V580Z"/>
+            <path d="M1140 580V475Q1140 430 1190 430Q1240 430 1240 475V580Z"/>
+          </g>
+          <!-- columns and carved bands -->
+          <g fill="#c49a64" stroke="#f1d6a5" stroke-width="2">
+            <path d="M520 390H545V590H520Z M675 390H700V590H675Z M900 390H925V590H900Z M1055 390H1080V590H1055Z"/>
+            <path d="M190 560H1410V581H190Z M175 744H1425V766H175Z"/>
+          </g>
+          <g fill="none" stroke="#f4dfb8" stroke-width="2" opacity=".8">
+            <path d="M190 560q18-28 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/>
+            <path d="M190 755H1410" stroke-dasharray="3 8"/>
+          </g>
+          <!-- ceremonial central doorway -->
+          <path d="M730 700V565Q730 475 800 475Q870 475 870 565V700Z" fill="#10271f" stroke="#eed5a5" stroke-width="4"/>
+          <path d="M748 700V570Q748 495 800 495Q852 495 852 570V700" fill="none" stroke="#bd9252" stroke-width="3"/>
+          <path d="M765 700V575Q765 515 800 515Q835 515 835 575V700" fill="none" stroke="#e8cb96" stroke-width="1.5"/>
+          <path d="M800 492V700" stroke="#bd9252" stroke-width="1.5" opacity=".65"/>
+          <!-- balcony balustrades -->
+          <path d="M260 395H1340V420H260Z" fill="#b88d5b" stroke="#f1d6a5" stroke-width="3"/>
+          <g stroke="#f0d4a0" stroke-width="2">
+            <path d="M285 394V420M315 394V420M345 394V420M375 394V420M405 394V420M435 394V420M465 394V420M495 394V420M1105 394V420M1135 394V420M1165 394V420M1195 394V420M1225 394V420M1255 394V420M1285 394V420M1315 394V420"/>
+          </g>
+          <!-- floral toran -->
+          <path d="M335 350Q560 435 800 365Q1040 435 1265 350" fill="none" stroke="#e8c993" stroke-width="4"/>
+          <g fill="#d8aa70" stroke="#f1d8aa" stroke-width="1.2">
+            <path d="M380 362q-18 30 1 52q18-22-1-52ZM435 382q-15 30 5 50q15-23-5-50ZM495 396q-13 30 7 47q13-23-7-47ZM1105 396q13 30-7 47q-13-23 7-47ZM1165 382q15 30-5 50q-15-23 5-50ZM1220 362q18 30-1 52q-18-22 1-52Z"/>
+            <circle cx="380" cy="354" r="5"/><circle cx="435" cy="374" r="5"/><circle cx="495" cy="388" r="5"/><circle cx="1105" cy="388" r="5"/><circle cx="1165" cy="374" r="5"/><circle cx="1220" cy="354" r="5"/>
+          </g>
+          <!-- foreground courtyard and reflecting pool -->
+          <path d="M0 770H1600V1000H0Z" fill="url(#gateFloor)"/>
+          <path d="M0 795Q400 745 800 795T1600 795" fill="none" stroke="#e0c38c" stroke-width="3" opacity=".7"/>
+          <path d="M270 1000L800 760L1330 1000M0 875Q400 830 800 875T1600 875M0 940Q400 895 800 940T1600 940" fill="none" stroke="#d4b77e" stroke-width="2" opacity=".38"/>
+          <g transform="translate(800 875)" fill="none" stroke="#e6c98e" stroke-width="2" opacity=".8">
+            <circle r="70"/><circle r="52"/><circle r="28"/><path d="M0-88Q-30-38 0 0Q30-38 0-88ZM88 0Q38-30 0 0Q38 30 88 0ZM0 88Q30 38 0 0Q-30 38 0 88ZM-88 0Q-38 30 0 0Q-38-30-88 0Z"/>
+            <path d="M0-70V70M-70 0H70M-50-50L50 50M50-50L-50 50"/>
+          </g>
+          <g fill="#edcf91">
+            <circle cx="800" cy="875" r="5"/><circle cx="712" cy="875" r="3"/><circle cx="888" cy="875" r="3"/>
+          </g>
+          <!-- warm lamps on the terrace -->
+          <g fill="#e9c58b" stroke="#f5dfb6" stroke-width="2">
+            <path d="M165 760q-24-26 0-52q24 26 0 52ZM1435 760q-24-26 0-52q24 26 0 52Z"/>
+            <path d="M155 764H175M1425 764H1445"/>
+          </g>
+          <g fill="#fff0bd" opacity=".85"><circle cx="165" cy="714" r="6"/><circle cx="1435" cy="714" r="6"/></g>
+        </svg>
+        <div class="scene-lantern scene-lantern-left">
+          <svg viewBox="0 0 80 130"><path d="M40 0V19" stroke="#d6b77e" stroke-width="2"/><path d="M24 20H56L63 42L56 94H24L17 42Z" fill="#b78a50" stroke="#f0d8a7" stroke-width="2"/><path d="M26 25H54L58 43L53 88H27L22 43Z" fill="#f7cc7b" opacity=".7"/><path d="M24 44H56M21 83H59" stroke="#6c4b30" stroke-width="3"/><path d="M40 94V111" stroke="#d6b77e" stroke-width="2"/><path d="M32 111Q40 128 48 111" fill="none" stroke="#d6b77e" stroke-width="2"/><circle cx="40" cy="57" r="7" fill="#fff0be" opacity=".85"/></svg>
+        </div>
+        <div class="scene-lantern scene-lantern-right">
+          <svg viewBox="0 0 80 130"><path d="M40 0V19" stroke="#d6b77e" stroke-width="2"/><path d="M24 20H56L63 42L56 94H24L17 42Z" fill="#b78a50" stroke="#f0d8a7" stroke-width="2"/><path d="M26 25H54L58 43L53 88H27L22 43Z" fill="#f7cc7b" opacity=".7"/><path d="M24 44H56M21 83H59" stroke="#6c4b30" stroke-width="3"/><path d="M40 94V111" stroke="#d6b77e" stroke-width="2"/><path d="M32 111Q40 128 48 111" fill="none" stroke="#d6b77e" stroke-width="2"/><circle cx="40" cy="57" r="7" fill="#fff0be" opacity=".85"/></svg>
+        </div>
+        <div class="entrance-petals">
+          <i style="--x:8%;--delay:-2s;--duration:17s;--drift:75px"></i>
+          <i style="--x:17%;--delay:-9s;--duration:20s;--drift:-45px"></i>
+          <i style="--x:29%;--delay:-14s;--duration:19s;--drift:58px"></i>
+          <i style="--x:42%;--delay:-5s;--duration:22s;--drift:-64px"></i>
+          <i style="--x:57%;--delay:-12s;--duration:18s;--drift:44px"></i>
+          <i style="--x:69%;--delay:-7s;--duration:21s;--drift:-70px"></i>
+          <i style="--x:82%;--delay:-16s;--duration:19s;--drift:62px"></i>
+          <i style="--x:93%;--delay:-4s;--duration:23s;--drift:-40px"></i>
+        </div>
+        <div class="entrance-glint"></div>
+      </div>
+
       <div class="door-arch" aria-hidden="true"></div>
       <svg class="door-topper" viewBox="0 0 120 82" aria-hidden="true">
         <path d="M60 3C70 23 92 27 116 41C92 57 70 60 60 80C50 60 28 57 4 41C28 27 50 23 60 3Z" fill="none" stroke="#e6c98e" stroke-width="1.2"/>
@@ -674,7 +903,7 @@
       <div class="door-leaf left" aria-hidden="true">
         <svg viewBox="0 0 300 740" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <linearGradient id="woodL" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#291119"/><stop offset=".45" stop-color="#713141"/><stop offset="1" stop-color="#3a1823"/></linearGradient>
+            <linearGradient id="woodL" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#102820"/><stop offset=".45" stop-color="#285b4e"/><stop offset="1" stop-color="#173d34"/></linearGradient>
             <pattern id="carveL" width="46" height="46" patternUnits="userSpaceOnUse">
               <path d="M23 2C27 13 37 17 44 23C37 29 27 33 23 44C19 33 9 29 2 23C9 17 19 13 23 2Z" fill="none" stroke="#d7b777" stroke-width=".8" opacity=".48"/>
               <circle cx="23" cy="23" r="3" fill="#d7b777" opacity=".48"/>
@@ -715,13 +944,13 @@
             <circle cx="29" cy="370" r="3"/><circle cx="271" cy="370" r="3"/>
           </g>
           <path d="M267 370q26 0 21 22q-5 14-21 14q-16 0-21-14q-5-22 21-22Z" fill="#bd9252" stroke="#f0dfbd"/>
-          <circle cx="267" cy="391" r="4" fill="#3b1822"/>
+          <circle cx="267" cy="391" r="4" fill="#0d261f"/>
         </svg>
       </div>
       <div class="door-leaf right" aria-hidden="true">
         <svg viewBox="0 0 300 740" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <linearGradient id="woodR" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3a1823"/><stop offset=".55" stop-color="#713141"/><stop offset="1" stop-color="#291119"/></linearGradient>
+            <linearGradient id="woodR" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#173d34"/><stop offset=".55" stop-color="#285b4e"/><stop offset="1" stop-color="#102820"/></linearGradient>
             <pattern id="carveR" width="46" height="46" patternUnits="userSpaceOnUse">
               <path d="M23 2C27 13 37 17 44 23C37 29 27 33 23 44C19 33 9 29 2 23C9 17 19 13 23 2Z" fill="none" stroke="#d7b777" stroke-width=".8" opacity=".48"/>
               <circle cx="23" cy="23" r="3" fill="#d7b777" opacity=".48"/>
@@ -762,7 +991,7 @@
             <circle cx="29" cy="370" r="3"/><circle cx="271" cy="370" r="3"/>
           </g>
           <path d="M33 370q-26 0-21 22q5 14 21 14q16 0 21-14q5-22-21-22Z" fill="#bd9252" stroke="#f0dfbd"/>
-          <circle cx="33" cy="391" r="4" fill="#3b1822"/>
+          <circle cx="33" cy="391" r="4" fill="#0d261f"/>
         </svg>
       </div>
       <div class="entrance-copy">
