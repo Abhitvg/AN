@@ -618,6 +618,45 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
+  
+    .craft-section {
+      position: relative; overflow: hidden; padding: 112px 0 105px; color: var(--paper-light);
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(62,111,86,.3), transparent 46%),
+        repeating-linear-gradient(45deg, transparent 0 36px, rgba(230,201,142,.035) 37px, transparent 38px),
+        #102720;
+    }
+    .craft-section::before, .craft-section::after {
+      content: ""; position: absolute; width: 360px; height: 360px; border: 1px solid rgba(230,201,142,.12);
+      border-radius: 50%; pointer-events: none;
+    }
+    .craft-section::before { top: -245px; left: -160px; box-shadow: 0 0 0 22px rgba(230,201,142,.025), 0 0 0 45px rgba(230,201,142,.02); }
+    .craft-section::after { right: -180px; bottom: -260px; box-shadow: 0 0 0 22px rgba(230,201,142,.025), 0 0 0 45px rgba(230,201,142,.02); }
+    .craft-shell { position: relative; z-index: 1; width: min(100% - 52px, 1160px); margin: auto; }
+    .craft-heading { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .craft-heading .section-title { color: var(--paper-light); }
+    .craft-heading .section-copy { color: rgba(255,250,240,.68); }
+    .craft-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .craft-tile {
+      position: relative; padding: 17px 17px 28px; text-align: center; overflow: hidden;
+      border: 1px solid rgba(230,201,142,.48);
+      background: linear-gradient(160deg, rgba(255,250,240,.09), rgba(255,250,240,.025));
+      box-shadow: inset 0 0 0 5px rgba(230,201,142,.025);
+    }
+    .craft-tile::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(230,201,142,.16); pointer-events: none; }
+    .craft-art { position: relative; display: grid; place-items: center; min-height: 290px; margin-bottom: 18px; }
+    .craft-art svg { display: block; width: min(100%, 280px); height: auto; max-height: 300px; }
+    .craft-index { color: var(--gold-light); font-size: 7px; letter-spacing: .25em; text-transform: uppercase; }
+    .craft-tile h3 { margin: 10px 0 7px; color: #fff5df; font: 500 31px/1 var(--serif); }
+    .craft-tile p { max-width: 270px; margin: 0 auto; color: rgba(255,250,240,.65); font: 400 16px/1.45 var(--serif); }
+    .craft-footnote { margin: 35px 0 0; text-align: center; color: rgba(240,223,189,.55); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+    @media(max-width:760px) {
+      .craft-shell { width: min(100% - 34px, 1160px); }
+      .craft-grid { grid-template-columns: 1fr; max-width: 460px; margin: auto; }
+      .craft-art { min-height: 250px; }
+      .craft-art svg { max-height: 270px; }
+      .craft-section { padding: 82px 0; }
+    }
   </style>
 </head>
 <body class="gate-locked">
@@ -1058,6 +1097,84 @@
           <div class="venue-address">Deltin Daman · Daman, India</div>
           <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=Deltin+Daman" target="_blank" rel="noopener noreferrer">Find us on the map <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+    </section>
+
+
+    <section class="craft-section" id="rajputana" aria-labelledby="craftTitle">
+      <div class="craft-shell">
+        <div class="craft-heading" data-reveal>
+          <span class="section-kicker">Inspired by the royal ateliers of Rajasthan</span>
+          <h2 class="section-title" id="craftTitle">A celebration dressed in <em>heritage.</em></h2>
+          <p class="section-copy">A little tribute to the artistry, architecture and ceremonial beauty of Rajputana.</p>
+          <div class="ornament-divider" aria-hidden="true"><span>✥</span></div>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-tile craft-arch" data-reveal>
+            <div class="craft-art">
+              <svg viewBox="0 0 300 330" role="img" aria-label="Illustrated Rajput jharokha arch">
+                <defs><pattern id="archJaali" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#d8b779" stroke-width=".8" opacity=".65"/></pattern></defs>
+                <path d="M34 294V125Q34 27 150 27Q266 27 266 125V294" fill="#1a4036" stroke="#d8b779" stroke-width="3"/>
+                <path d="M48 294V126Q48 42 150 42Q252 42 252 126V294" fill="none" stroke="#f0dcb6" stroke-width="1.4"/>
+                <path d="M65 294V135Q65 60 150 60Q235 60 235 135V294" fill="url(#archJaali)" stroke="#bd9252" stroke-width="2"/>
+                <path d="M18 294H282M26 306H274M42 318H258" stroke="#d8b779" stroke-width="2"/>
+                <path d="M26 125Q150 -12 274 125M38 125Q150 9 262 125" fill="none" stroke="#e8ce98" stroke-width="2"/>
+                <g fill="#d8b779"><circle cx="150" cy="24" r="5"/><circle cx="34" cy="126" r="4"/><circle cx="266" cy="126" r="4"/></g>
+                <g fill="none" stroke="#d8b779" stroke-width="1.5"><path d="M150 5q-22 19 0 36q22-17 0-36ZM133 20h34M150 0v47"/><path d="M44 156q-18-18-4-34q17 8 10 24q13-20 29-13q-7 19-25 22M256 156q18-18 4-34q-17 8-10 24q-13-20-29-13q7 19 25 22"/></g>
+              </svg>
+            </div>
+            <span class="craft-index">01 / Architecture</span>
+            <h3>Jharokha elegance</h3>
+            <p>Carved arches, delicate screens and the graceful rhythm of palace balconies.</p>
+          </article>
+          <article class="craft-tile craft-peacock" data-reveal>
+            <div class="craft-art">
+              <svg viewBox="0 0 300 330" role="img" aria-label="Decorative peacock with ornamental feathers">
+                <g transform="translate(150 180)">
+                  <g fill="#245e50" stroke="#dfc18b" stroke-width="1.4">
+                    <ellipse cx="-63" cy="-76" rx="19" ry="61" transform="rotate(-43 -63 -76)"/>
+                    <ellipse cx="-26" cy="-112" rx="19" ry="65" transform="rotate(-18 -26 -112)"/>
+                    <ellipse cx="20" cy="-114" rx="19" ry="65" transform="rotate(15 20 -114)"/>
+                    <ellipse cx="61" cy="-77" rx="19" ry="61" transform="rotate(42 61 -77)"/>
+                    <ellipse cx="0" cy="-142" rx="18" ry="58"/>
+                  </g>
+                  <g fill="#d6aa68"><circle cx="-63" cy="-76" r="8"/><circle cx="-26" cy="-112" r="8"/><circle cx="20" cy="-114" r="8"/><circle cx="61" cy="-77" r="8"/><circle cx="0" cy="-142" r="8"/></g>
+                  <g fill="#173d34" stroke="#ead4a7" stroke-width="1"><circle cx="-63" cy="-76" r="4"/><circle cx="-26" cy="-112" r="4"/><circle cx="20" cy="-114" r="4"/><circle cx="61" cy="-77" r="4"/><circle cx="0" cy="-142" r="4"/></g>
+                  <path d="M-12 15Q-39-26-8-75Q26-51 20-5Q13 18-12 15Z" fill="#286c59" stroke="#e8ce98" stroke-width="2"/>
+                  <path d="M-1 9Q20-18 18-51Q48-27 29 6Q15 24-1 9Z" fill="#347c64" stroke="#e8ce98" stroke-width="1.5"/>
+                  <path d="M-4 13Q-8 42-18 66M13 12Q23 42 19 66" fill="none" stroke="#d8b779" stroke-width="2"/>
+                  <path d="M-3-4Q8-24 24-31Q34-14 18 3Z" fill="#e0bd7c"/>
+                  <circle cx="21" cy="-18" r="4" fill="#173d34"/>
+                  <path d="M-5-4Q-21-18-25-40" fill="none" stroke="#e8ce98" stroke-width="1.5"/>
+                </g>
+                <path d="M38 294H262" stroke="#d8b779" stroke-width="1.5"/>
+                <g fill="none" stroke="#d8b779"><circle cx="150" cy="163" r="145" opacity=".35"/><circle cx="150" cy="163" r="135" stroke-dasharray="2 7" opacity=".6"/></g>
+              </svg>
+            </div>
+            <span class="craft-index">02 / Symbolism</span>
+            <h3>The royal peacock</h3>
+            <p>A timeless emblem of grace, colour and celebration, rendered in jewel tones.</p>
+          </article>
+          <article class="craft-tile craft-lotus" data-reveal>
+            <div class="craft-art">
+              <svg viewBox="0 0 300 330" role="img" aria-label="Intricate lotus and rangoli ornament">
+                <g transform="translate(150 158)" fill="none" stroke="#d8b779" stroke-width="1.5">
+                  <circle r="112"/><circle r="96"/><circle r="70"/><circle r="43"/><circle r="15"/>
+                  <path d="M0-125Q-17-91 0-66Q17-91 0-125ZM125 0Q91-17 66 0Q91 17 125 0ZM0 125Q17 91 0 66Q-17 91 0 125ZM-125 0Q-91 17-66 0Q-91-17-125 0Z"/>
+                  <path d="M0-94Q-12-58 0-39Q12-58 0-94ZM94 0Q58-12 39 0Q58 12 94 0ZM0 94Q12 58 0 39Q-12 58 0 94ZM-94 0Q-58 12-39 0Q-58-12-94 0Z"/>
+                  <path d="M0-112L0 112M-112 0H112M-79-79L79 79M79-79L-79 79"/>
+                  <path d="M0-70Q-40-34 0 0Q40-34 0-70ZM70 0Q34-40 0 0Q34 40 70 0ZM0 70Q40 34 0 0Q-40 34 0 70ZM-70 0Q-34 40 0 0Q-34-40-70 0Z"/>
+                </g>
+                <g fill="#b8894d"><circle cx="150" cy="33" r="4"/><circle cx="275" cy="158" r="4"/><circle cx="150" cy="283" r="4"/><circle cx="25" cy="158" r="4"/></g>
+                <path d="M28 310H272" stroke="#d8b779" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <span class="craft-index">03 / Ornament</span>
+            <h3>Lotus &amp; rangoli</h3>
+            <p>Fine geometric patterns inspired by ceremonial floor art and traditional motifs.</p>
+          </article>
+        </div>
+        <p class="craft-footnote">A modern invitation, with a nod to timeless Indian artistry.</p>
       </div>
     </section>
 
